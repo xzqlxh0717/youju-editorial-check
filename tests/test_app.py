@@ -103,7 +103,7 @@ class AppFlowTests(unittest.TestCase):
         app.run()
         self.assertEqual(len(app.exception), 0)
         labels = [metric.label for metric in app.metric]
-        self.assertIn("引文校验通过率", labels)
+        self.assertIn("判定校验通过率", labels)
         self.assertIn("模型调用", labels)
         columns = [list(frame.value.columns) for frame in app.dataframe]
         self.assertIn(["阶段", "动作", "条目", "通过", "耗时"], columns)

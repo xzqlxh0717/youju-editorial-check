@@ -1,4 +1,12 @@
 {
+  "scorer_version": "2.1",
+  "matching": {
+    "one_to_one": true,
+    "status_and_category_required": true,
+    "minimum_span_iou": 0.25,
+    "conflict_requires_verbatim_evidence": true,
+    "note": "结构化匹配不证明推理正确，判断理由仍需人工复核；不是业务准确率。"
+  },
   "rows": [
     {
       "id": "gdp_2024_final",
@@ -9,14 +17,520 @@
       "detected": 3,
       "flagged": 4,
       "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        },
+        {
+          "annotation": 1,
+          "finding_id": "F002"
+        },
+        {
+          "annotation": 2,
+          "finding_id": "F003"
+        }
+      ],
+      "missed_annotations": [
+        3
+      ],
+      "unmatched_alerts": [],
       "findings": 8,
-      "elapsed": 5.6,
+      "elapsed": 4.44,
       "locate_ok": true,
       "status_counts": {
         "存在冲突": 3,
         "原文支持": 4,
         "待人工核实": 1
       },
+      "bad_report": {
+        "id": "6225063749",
+        "created_at": "2026-12-01T17:59:23+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "国内生产总值最终核实公告发布日期为2025年12月26日。\n\n2024年GDP现价总量为1348066亿元。\n\n2024年GDP按不变价格计算的同比增速为5.0%。\n\n2024年第一产业增加值为91636亿元。\n\n2024年第二产业增加值为490305亿元。\n\n2024年第三产业增加值为766125亿元。\n\n2024年GDP最终核实总量比初步核算减少1018亿元。",
+        "draft": "国内生产总值最终核实公告发布日期为2025年12月27日。\n\n2024年GDP现价总量为134.9084万亿元。\n\n2024年GDP按不变价格计算的同比增速为6.0%。\n\n2024年第一产业增加值为9.1636万亿元。\n\n2024年第二产业增加值为490305亿元。\n\n2024年第三产业增加值为766125亿元。\n\n2024年GDP最终核实总量比初步核算减少1018亿元。\n\n我国GDP统计精度位居全球第一。",
+        "fingerprint": "1ddfffe7d7751c000769c9eacaaf3c9ce0e595666439790cfffba643c5a51a67",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 28,
+            "draft_quote": "国内生产总值最终核实公告发布日期为2025年12月27日",
+            "category": "日期",
+            "status": "存在冲突",
+            "explanation": "草稿称发布日期为2025年12月27日，候选片段S001明确写为2025年12月26日，日期不一致。",
+            "suggestion": "将发布日期改为2025年12月26日。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "国内生产总值最终核实公告发布日期为2025年12月26日。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 31,
+            "end": 55,
+            "draft_quote": "2024年GDP现价总量为134.9084万亿元",
+            "category": "数字",
+            "status": "存在冲突",
+            "explanation": "S002给出的2024年GDP现价总量为1348066亿元，单位换算后为134.8066万亿元，与草稿的134.9084万亿元不等。",
+            "suggestion": "将2024年GDP现价总量改为134.8066万亿元（即1348066亿元）。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "2024年GDP现价总量为1348066亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F003",
+            "start": 58,
+            "end": 83,
+            "draft_quote": "2024年GDP按不变价格计算的同比增速为6.0%",
+            "category": "数字",
+            "status": "存在冲突",
+            "explanation": "草稿称同比增速为6.0%，S003明确给出按不变价格计算的同比增速为5.0%，数值不一致。",
+            "suggestion": "将同比增速改为5.0%。",
+            "evidence": [
+              {
+                "source_id": "S003",
+                "quote": "2024年GDP按不变价格计算的同比增速为5.0%。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F004",
+            "start": 86,
+            "end": 108,
+            "draft_quote": "2024年第一产业增加值为9.1636万亿元",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S004给出第一产业增加值为91636亿元，单位换算后为9.1636万亿元，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S004",
+                "quote": "2024年第一产业增加值为91636亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F005",
+            "start": 111,
+            "end": 132,
+            "draft_quote": "2024年第二产业增加值为490305亿元",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S005明确写出2024年第二产业增加值为490305亿元，与断言完全一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S005",
+                "quote": "2024年第二产业增加值为490305亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F006",
+            "start": 135,
+            "end": 156,
+            "draft_quote": "2024年第三产业增加值为766125亿元",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S006明确写出2024年第三产业增加值为766125亿元，与断言完全一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S006",
+                "quote": "2024年第三产业增加值为766125亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F007",
+            "start": 159,
+            "end": 186,
+            "draft_quote": "2024年GDP最终核实总量比初步核算减少1018亿元",
+            "category": "比较",
+            "status": "原文支持",
+            "explanation": "S007明确写明2024年GDP最终核实总量比初步核算减少1018亿元，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S007",
+                "quote": "2024年GDP最终核实总量比初步核算减少1018亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F008",
+            "start": 189,
+            "end": 204,
+            "draft_quote": "我国GDP统计精度位居全球第一",
+            "category": "比较",
+            "status": "待人工核实",
+            "explanation": "智能体给出的结论未通过原文校验（检索未找到相关候选资料），已降级为待人工核实，不作为发布依据。",
+            "suggestion": "请人工回查资料后再定稿。",
+            "evidence": [],
+            "method": "智能体 · 已降级",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "国内生产总值最终核实公告发布日期为2025年12月26日。"
+          },
+          {
+            "id": "S002",
+            "text": "2024年GDP现价总量为1348066亿元。"
+          },
+          {
+            "id": "S003",
+            "text": "2024年GDP按不变价格计算的同比增速为5.0%。"
+          },
+          {
+            "id": "S004",
+            "text": "2024年第一产业增加值为91636亿元。"
+          },
+          {
+            "id": "S005",
+            "text": "2024年第二产业增加值为490305亿元。"
+          },
+          {
+            "id": "S006",
+            "text": "2024年第三产业增加值为766125亿元。"
+          },
+          {
+            "id": "S007",
+            "text": "2024年GDP最终核实总量比初步核算减少1018亿元。"
+          }
+        ],
+        "elapsed_seconds": 4.44,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 2,237 词元，输出 904 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 8 条可逐条对照的断言",
+            "elapsed": 1.77,
+            "total": 8,
+            "ok": 8
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，7 条命中候选",
+            "elapsed": 0.0,
+            "total": 8,
+            "ok": 7
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "7/7 条通过逐字校验",
+            "elapsed": 2.66,
+            "total": 7,
+            "ok": 7
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "8 条核对项，1 条经降级处理",
+            "elapsed": 0.0,
+            "total": 8,
+            "ok": 7
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 2237,
+          "completion_tokens": 904,
+          "total_tokens": 3141
+        },
+        "agent_metrics": {
+          "claims": 8,
+          "retrieved": 7,
+          "accepted_first_pass": 7,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 1,
+          "verdict_acceptance": 0.875,
+          "sentences": 8,
+          "unrepresented_sentences": 0
+        }
+      },
+      "clean_report": {
+        "id": "8b1b327388",
+        "created_at": "2026-12-01T17:59:28+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "国内生产总值最终核实公告发布日期为2025年12月26日。\n\n2024年GDP现价总量为1348066亿元。\n\n2024年GDP按不变价格计算的同比增速为5.0%。\n\n2024年第一产业增加值为91636亿元。\n\n2024年第二产业增加值为490305亿元。\n\n2024年第三产业增加值为766125亿元。\n\n2024年GDP最终核实总量比初步核算减少1018亿元。",
+        "draft": "国内生产总值最终核实公告发布日期为2025年12月26日。\n\n2024年GDP现价总量为134.8066万亿元。\n\n2024年GDP按不变价格计算的同比增速为5.0%。\n\n2024年第一产业增加值为9.1636万亿元。\n\n2024年第二产业增加值为490305亿元。\n\n2024年第三产业增加值为766125亿元。\n\n2024年GDP最终核实总量比初步核算减少1018亿元。",
+        "fingerprint": "d88f5dcbff4f019f909300d4f893cc3d232d2c050c1603367577c9961a2ab806",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 28,
+            "draft_quote": "国内生产总值最终核实公告发布日期为2025年12月26日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "候选片段S001逐字给出该公告的发布日期为2025年12月26日，与断言一致。",
+            "suggestion": "无需修改，保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "国内生产总值最终核实公告发布日期为2025年12月26日。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 31,
+            "end": 55,
+            "draft_quote": "2024年GDP现价总量为134.8066万亿元",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S002给出2024年GDP现价总量为1348066亿元，按1万亿元=10000亿元换算即为134.8066万亿元，与断言一致。",
+            "suggestion": "无需修改，可标注单位换算来源。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "2024年GDP现价总量为1348066亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F003",
+            "start": 58,
+            "end": 83,
+            "draft_quote": "2024年GDP按不变价格计算的同比增速为5.0%",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S003明确给出2024年GDP按不变价格计算的同比增速为5.0%，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S003",
+                "quote": "2024年GDP按不变价格计算的同比增速为5.0%。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F004",
+            "start": 86,
+            "end": 108,
+            "draft_quote": "2024年第一产业增加值为9.1636万亿元",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S004给出2024年第一产业增加值为91636亿元，换算为9.1636万亿元，与断言一致。",
+            "suggestion": "无需修改，可注明单位换算。",
+            "evidence": [
+              {
+                "source_id": "S004",
+                "quote": "2024年第一产业增加值为91636亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F005",
+            "start": 111,
+            "end": 132,
+            "draft_quote": "2024年第二产业增加值为490305亿元",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S005逐字给出2024年第二产业增加值为490305亿元，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S005",
+                "quote": "2024年第二产业增加值为490305亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F006",
+            "start": 135,
+            "end": 156,
+            "draft_quote": "2024年第三产业增加值为766125亿元",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S006逐字给出2024年第三产业增加值为766125亿元，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S006",
+                "quote": "2024年第三产业增加值为766125亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F007",
+            "start": 159,
+            "end": 186,
+            "draft_quote": "2024年GDP最终核实总量比初步核算减少1018亿元",
+            "category": "比较",
+            "status": "原文支持",
+            "explanation": "S007逐字给出2024年GDP最终核实总量比初步核算减少1018亿元，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S007",
+                "quote": "2024年GDP最终核实总量比初步核算减少1018亿元。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "国内生产总值最终核实公告发布日期为2025年12月26日。"
+          },
+          {
+            "id": "S002",
+            "text": "2024年GDP现价总量为1348066亿元。"
+          },
+          {
+            "id": "S003",
+            "text": "2024年GDP按不变价格计算的同比增速为5.0%。"
+          },
+          {
+            "id": "S004",
+            "text": "2024年第一产业增加值为91636亿元。"
+          },
+          {
+            "id": "S005",
+            "text": "2024年第二产业增加值为490305亿元。"
+          },
+          {
+            "id": "S006",
+            "text": "2024年第三产业增加值为766125亿元。"
+          },
+          {
+            "id": "S007",
+            "text": "2024年GDP最终核实总量比初步核算减少1018亿元。"
+          }
+        ],
+        "elapsed_seconds": 4.13,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 2,226 词元，输出 851 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 7 条可逐条对照的断言",
+            "elapsed": 1.85,
+            "total": 7,
+            "ok": 7
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，7 条命中候选",
+            "elapsed": 0.0,
+            "total": 7,
+            "ok": 7
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "7/7 条通过逐字校验",
+            "elapsed": 2.27,
+            "total": 7,
+            "ok": 7
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "7 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 7,
+            "ok": 7
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 2226,
+          "completion_tokens": 851,
+          "total_tokens": 3077
+        },
+        "agent_metrics": {
+          "claims": 7,
+          "retrieved": 7,
+          "accepted_first_pass": 7,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 7,
+          "unrepresented_sentences": 0
+        }
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "2025年12月27日",
+          "expect": "存在冲突",
+          "category": "日期错误",
+          "type": "日期错误",
+          "correct": "2025年12月26日"
+        },
+        {
+          "draft_quote": "134.9084万亿元",
+          "expect": "存在冲突",
+          "category": "混用初步核算与最终核实版本",
+          "type": "混用初步核算与最终核实版本",
+          "correct": "134.8066万亿元（1348066亿元）"
+        },
+        {
+          "draft_quote": "6.0%",
+          "expect": "存在冲突",
+          "category": "增速错误",
+          "type": "增速错误",
+          "correct": "5.0%"
+        },
+        {
+          "draft_quote": "全球第一",
+          "expect": "证据不足",
+          "category": "范围",
+          "type": "无依据的排名表述",
+          "correct": "提供的资料未支持统计精度排名"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 4.13,
+      "clean_reviews": 0,
       "clean_findings": 7,
       "clean_false_alarms": 0
     },
@@ -29,14 +543,476 @@
       "detected": 3,
       "flagged": 4,
       "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        },
+        {
+          "annotation": 1,
+          "finding_id": "F002"
+        },
+        {
+          "annotation": 2,
+          "finding_id": "F005"
+        }
+      ],
+      "missed_annotations": [
+        3
+      ],
+      "unmatched_alerts": [],
       "findings": 7,
-      "elapsed": 4.2,
+      "elapsed": 3.86,
       "locate_ok": true,
       "status_counts": {
         "存在冲突": 3,
         "原文支持": 3,
         "待人工核实": 1
       },
+      "bad_report": {
+        "id": "812b021753",
+        "created_at": "2026-12-01T17:59:31+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "嫦娥六号探测器发射入轨日期为2024年5月3日。\n\n嫦娥六号返回器着陆日期为2024年6月25日。\n\n嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域。\n\n嫦娥六号月球样品交接日期为2024年6月28日。\n\n嫦娥六号任务采集月球样品质量为1935.3克。\n\n嫦娥六号任务完成月球背面采样返回。",
+        "draft": "嫦娥六号探测器发射入轨日期为2024年5月4日。\n\n嫦娥六号返回器着陆日期为2024年6月26日。\n\n嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域。\n\n嫦娥六号月球样品交接日期为2024年6月28日。\n\n嫦娥六号任务采集月球样品质量为1935.3千克。\n\n嫦娥六号任务完成月球背面采样返回。\n\n该任务的样品保存技术位居全球第一。",
+        "fingerprint": "617508f37022a0102e740533b1cf7f98245ba1c6c6a6551d4b89b4c9033d7ece",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 23,
+            "draft_quote": "嫦娥六号探测器发射入轨日期为2024年5月4日",
+            "category": "日期",
+            "status": "存在冲突",
+            "explanation": "断言称发射入轨日期为2024年5月4日，候选片段S001明确记载为2024年5月3日，日期不同构成冲突。",
+            "suggestion": "将发射入轨日期改为2024年5月3日，与S001一致。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "嫦娥六号探测器发射入轨日期为2024年5月3日。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 26,
+            "end": 48,
+            "draft_quote": "嫦娥六号返回器着陆日期为2024年6月26日",
+            "category": "日期",
+            "status": "存在冲突",
+            "explanation": "断言称返回器着陆日期为2024年6月26日，候选片段S002明确记载为2024年6月25日，日期不同构成冲突。",
+            "suggestion": "将返回器着陆日期改为2024年6月25日，与S002一致。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "嫦娥六号返回器着陆日期为2024年6月25日。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F003",
+            "start": 51,
+            "end": 74,
+            "draft_quote": "嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域",
+            "category": "地点",
+            "status": "原文支持",
+            "explanation": "候选片段S003逐字给出与断言相同的着陆地点表述，直接支持该断言。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S003",
+                "quote": "嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F004",
+            "start": 77,
+            "end": 100,
+            "draft_quote": "嫦娥六号月球样品交接日期为2024年6月28日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "候选片段S004逐字给出与断言相同的样品交接日期，直接支持该断言。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S004",
+                "quote": "嫦娥六号月球样品交接日期为2024年6月28日。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F005",
+            "start": 103,
+            "end": 126,
+            "draft_quote": "嫦娥六号任务采集月球样品质量为1935.3千克",
+            "category": "数字",
+            "status": "存在冲突",
+            "explanation": "候选片段S005记载样品质量为1935.3克，即1.9353千克；断言写为1935.3千克，单位换算后数值不等，构成冲突。",
+            "suggestion": "将质量单位改为克，写为1935.3克，与S005一致。",
+            "evidence": [
+              {
+                "source_id": "S005",
+                "quote": "嫦娥六号任务采集月球样品质量为1935.3克。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F006",
+            "start": 129,
+            "end": 145,
+            "draft_quote": "嫦娥六号任务完成月球背面采样返回",
+            "category": "范围",
+            "status": "原文支持",
+            "explanation": "候选片段S006逐字给出与断言相同的表述，直接支持该断言。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S006",
+                "quote": "嫦娥六号任务完成月球背面采样返回。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F007",
+            "start": 148,
+            "end": 164,
+            "draft_quote": "该任务的样品保存技术位居全球第一",
+            "category": "比较",
+            "status": "待人工核实",
+            "explanation": "智能体给出的结论未通过原文校验（检索未找到相关候选资料），已降级为待人工核实，不作为发布依据。",
+            "suggestion": "请人工回查资料后再定稿。",
+            "evidence": [],
+            "method": "智能体 · 已降级",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "嫦娥六号探测器发射入轨日期为2024年5月3日。"
+          },
+          {
+            "id": "S002",
+            "text": "嫦娥六号返回器着陆日期为2024年6月25日。"
+          },
+          {
+            "id": "S003",
+            "text": "嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域。"
+          },
+          {
+            "id": "S004",
+            "text": "嫦娥六号月球样品交接日期为2024年6月28日。"
+          },
+          {
+            "id": "S005",
+            "text": "嫦娥六号任务采集月球样品质量为1935.3克。"
+          },
+          {
+            "id": "S006",
+            "text": "嫦娥六号任务完成月球背面采样返回。"
+          }
+        ],
+        "elapsed_seconds": 3.86,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 2,441 词元，输出 859 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 7 条可逐条对照的断言",
+            "elapsed": 1.38,
+            "total": 7,
+            "ok": 7
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，6 条命中候选",
+            "elapsed": 0.0,
+            "total": 7,
+            "ok": 6
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "6/6 条通过逐字校验",
+            "elapsed": 2.48,
+            "total": 6,
+            "ok": 6
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "7 条核对项，1 条经降级处理",
+            "elapsed": 0.0,
+            "total": 7,
+            "ok": 6
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 2441,
+          "completion_tokens": 859,
+          "total_tokens": 3300
+        },
+        "agent_metrics": {
+          "claims": 7,
+          "retrieved": 6,
+          "accepted_first_pass": 6,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 1,
+          "verdict_acceptance": 0.8571,
+          "sentences": 7,
+          "unrepresented_sentences": 0
+        }
+      },
+      "clean_report": {
+        "id": "683ee82e1b",
+        "created_at": "2026-12-01T17:59:35+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "嫦娥六号探测器发射入轨日期为2024年5月3日。\n\n嫦娥六号返回器着陆日期为2024年6月25日。\n\n嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域。\n\n嫦娥六号月球样品交接日期为2024年6月28日。\n\n嫦娥六号任务采集月球样品质量为1935.3克。\n\n嫦娥六号任务完成月球背面采样返回。",
+        "draft": "嫦娥六号探测器发射入轨日期为2024年5月3日。\n\n嫦娥六号返回器着陆日期为2024年6月25日。\n\n嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域。\n\n嫦娥六号月球样品交接日期为2024年6月28日。\n\n嫦娥六号任务采集月球样品质量为1.9353千克。\n\n嫦娥六号任务完成月球背面采样返回。",
+        "fingerprint": "22b62bb611d575b64e130c8dc9c1e4ccd0cbd1499358ca6f04c0bd57b441f59a",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 23,
+            "draft_quote": "嫦娥六号探测器发射入轨日期为2024年5月3日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "候选片段S001明确表述嫦娥六号探测器发射入轨日期为2024年5月3日，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "嫦娥六号探测器发射入轨日期为2024年5月3日。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 26,
+            "end": 48,
+            "draft_quote": "嫦娥六号返回器着陆日期为2024年6月25日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "候选片段S002明确表述嫦娥六号返回器着陆日期为2024年6月25日，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "嫦娥六号返回器着陆日期为2024年6月25日。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F003",
+            "start": 51,
+            "end": 74,
+            "draft_quote": "嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域",
+            "category": "地点",
+            "status": "原文支持",
+            "explanation": "候选片段S003明确表述嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S003",
+                "quote": "嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F004",
+            "start": 77,
+            "end": 100,
+            "draft_quote": "嫦娥六号月球样品交接日期为2024年6月28日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "候选片段S004明确表述嫦娥六号月球样品交接日期为2024年6月28日，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S004",
+                "quote": "嫦娥六号月球样品交接日期为2024年6月28日。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F005",
+            "start": 103,
+            "end": 126,
+            "draft_quote": "嫦娥六号任务采集月球样品质量为1.9353千克",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "候选片段S005给出1935.3克，按单位换算等于1.9353千克，与断言数值一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S005",
+                "quote": "嫦娥六号任务采集月球样品质量为1935.3克。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F006",
+            "start": 129,
+            "end": 145,
+            "draft_quote": "嫦娥六号任务完成月球背面采样返回",
+            "category": "范围",
+            "status": "原文支持",
+            "explanation": "候选片段S006明确表述嫦娥六号任务完成月球背面采样返回，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S006",
+                "quote": "嫦娥六号任务完成月球背面采样返回。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "嫦娥六号探测器发射入轨日期为2024年5月3日。"
+          },
+          {
+            "id": "S002",
+            "text": "嫦娥六号返回器着陆日期为2024年6月25日。"
+          },
+          {
+            "id": "S003",
+            "text": "嫦娥六号返回器着陆地点为内蒙古四子王旗预定区域。"
+          },
+          {
+            "id": "S004",
+            "text": "嫦娥六号月球样品交接日期为2024年6月28日。"
+          },
+          {
+            "id": "S005",
+            "text": "嫦娥六号任务采集月球样品质量为1935.3克。"
+          },
+          {
+            "id": "S006",
+            "text": "嫦娥六号任务完成月球背面采样返回。"
+          }
+        ],
+        "elapsed_seconds": 3.7,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 2,414 词元，输出 759 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 6 条可逐条对照的断言",
+            "elapsed": 1.37,
+            "total": 6,
+            "ok": 6
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，6 条命中候选",
+            "elapsed": 0.0,
+            "total": 6,
+            "ok": 6
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "6/6 条通过逐字校验",
+            "elapsed": 2.33,
+            "total": 6,
+            "ok": 6
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "6 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 6,
+            "ok": 6
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 2414,
+          "completion_tokens": 759,
+          "total_tokens": 3173
+        },
+        "agent_metrics": {
+          "claims": 6,
+          "retrieved": 6,
+          "accepted_first_pass": 6,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 6,
+          "unrepresented_sentences": 0
+        }
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "2024年5月4日",
+          "expect": "存在冲突",
+          "category": "发射日期错误",
+          "type": "发射日期错误",
+          "correct": "2024年5月3日"
+        },
+        {
+          "draft_quote": "2024年6月26日",
+          "expect": "存在冲突",
+          "category": "着陆日期错误",
+          "type": "着陆日期错误",
+          "correct": "2024年6月25日"
+        },
+        {
+          "draft_quote": "1935.3千克",
+          "expect": "存在冲突",
+          "category": "质量单位错误",
+          "type": "质量单位错误",
+          "correct": "1935.3克（1.9353千克）"
+        },
+        {
+          "draft_quote": "全球第一",
+          "expect": "证据不足",
+          "category": "范围",
+          "type": "无依据的排名表述",
+          "correct": "提供的资料未支持样品保存技术排名"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 3.7,
+      "clean_reviews": 0,
       "clean_findings": 6,
       "clean_false_alarms": 0
     },
@@ -49,14 +1025,404 @@
       "detected": 1,
       "flagged": 1,
       "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F003"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
       "findings": 4,
-      "elapsed": 3.34,
+      "elapsed": 3.49,
       "locate_ok": true,
       "status_counts": {
         "原文支持": 3,
         "存在冲突": 1
       },
-      "clean_findings": 5,
+      "bad_report": {
+        "id": "0bb5e735da",
+        "created_at": "2026-12-01T17:59:39+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "在市域交通数字化推进会上，市交通委信息中心主任周敏表示，年内将完成三批路口信号优化。\n\n市交通委副主任陈立介绍了本轮资金安排，并说明第二批设备采购已经完成招标。",
+        "draft": "在市域交通数字化推进会上，市交通委副主任陈立表示，年内将完成三批路口信号优化。",
+        "fingerprint": "94f405acf0535a90aa995dce0f762f2cd3804c2fc713ea7a5b5f3558bd9efa14",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 12,
+            "draft_quote": "在市域交通数字化推进会上",
+            "category": "地点",
+            "status": "原文支持",
+            "explanation": "S001开头即为“在市域交通数字化推进会上”，与断言所述场合一致。",
+            "suggestion": "可保留该场合表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "在市域交通数字化推进会上"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 13,
+            "end": 22,
+            "draft_quote": "市交通委副主任陈立",
+            "category": "人物",
+            "status": "原文支持",
+            "explanation": "S002明确写明“市交通委副主任陈立”，与断言一致。S001出现的是另一人周敏，不构成对陈立职务的否定。",
+            "suggestion": "可保留该表述。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "市交通委副主任陈立介绍了本轮资金安排"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F003",
+            "start": 20,
+            "end": 38,
+            "draft_quote": "陈立表示，年内将完成三批路口信号优化",
+            "category": "归属",
+            "status": "存在冲突",
+            "explanation": "“年内将完成三批路口信号优化”的表述见S001，但主体为市交通委信息中心主任周敏；S002中陈立只谈资金安排和设备采购招标，并未作该表态。表态主体不同，构成冲突。",
+            "suggestion": "将表态人改为周敏，或删除将该表态归于陈立的表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "市交通委信息中心主任周敏表示，年内将完成三批路口信号优化"
+              },
+              {
+                "source_id": "S002",
+                "quote": "市交通委副主任陈立介绍了本轮资金安排"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F004",
+            "start": 25,
+            "end": 38,
+            "draft_quote": "年内将完成三批路口信号优化",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S001直接写明“年内将完成三批路口信号优化”，批次为三批、时间范围为年内，与断言一致。",
+            "suggestion": "可保留该数字与时间表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "年内将完成三批路口信号优化"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "在市域交通数字化推进会上，市交通委信息中心主任周敏表示，年内将完成三批路口信号优化。"
+          },
+          {
+            "id": "S002",
+            "text": "市交通委副主任陈立介绍了本轮资金安排，并说明第二批设备采购已经完成招标。"
+          }
+        ],
+        "elapsed_seconds": 3.49,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,550 词元，输出 537 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 4 条可逐条对照的断言",
+            "elapsed": 1.32,
+            "total": 4,
+            "ok": 4
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，4 条命中候选",
+            "elapsed": 0.0,
+            "total": 4,
+            "ok": 4
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "4/4 条通过逐字校验",
+            "elapsed": 2.18,
+            "total": 4,
+            "ok": 4
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "4 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 4,
+            "ok": 4
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1550,
+          "completion_tokens": 537,
+          "total_tokens": 2087
+        },
+        "agent_metrics": {
+          "claims": 4,
+          "retrieved": 4,
+          "accepted_first_pass": 4,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 1,
+          "unrepresented_sentences": 0
+        }
+      },
+      "clean_report": {
+        "id": "3779682206",
+        "created_at": "2026-12-01T17:59:44+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "在市域交通数字化推进会上，市交通委信息中心主任周敏表示，年内将完成三批路口信号优化。\n\n市交通委副主任陈立介绍了本轮资金安排，并说明第二批设备采购已经完成招标。",
+        "draft": "在市域交通数字化推进会上，市交通委信息中心主任周敏表示，年内将完成三批路口信号优化。\n\n市交通委副主任陈立介绍了本轮资金安排，并说明第二批设备采购已经完成招标。",
+        "fingerprint": "41f5cf714030724516cda0c0efa4f74d2eaf79a11e3f2047c22ce7fb10f00a98",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 12,
+            "draft_quote": "在市域交通数字化推进会上",
+            "category": "地点",
+            "status": "原文支持",
+            "explanation": "候选片段S001直接写明会议为“市域交通数字化推进会”。",
+            "suggestion": "保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "在市域交通数字化推进会上"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 13,
+            "end": 25,
+            "draft_quote": "市交通委信息中心主任周敏",
+            "category": "人物",
+            "status": "原文支持",
+            "explanation": "S001明确称周敏为“市交通委信息中心主任”。",
+            "suggestion": "保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "市交通委信息中心主任周敏"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F003",
+            "start": 23,
+            "end": 41,
+            "draft_quote": "周敏表示，年内将完成三批路口信号优化",
+            "category": "归属",
+            "status": "原文支持",
+            "explanation": "S001中“年内将完成三批路口信号优化”紧接在“市交通委信息中心主任周敏表示”之后，归属周敏。",
+            "suggestion": "保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "市交通委信息中心主任周敏表示，年内将完成三批路口信号优化"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F004",
+            "start": 28,
+            "end": 35,
+            "draft_quote": "年内将完成三批",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S001明确为“年内将完成三批路口信号优化”，批次数与时间范围一致。",
+            "suggestion": "保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "年内将完成三批路口信号优化"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F005",
+            "start": 44,
+            "end": 53,
+            "draft_quote": "市交通委副主任陈立",
+            "category": "人物",
+            "status": "原文支持",
+            "explanation": "S002明确称陈立为“市交通委副主任”。",
+            "suggestion": "保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "市交通委副主任陈立"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F006",
+            "start": 51,
+            "end": 62,
+            "draft_quote": "陈立介绍了本轮资金安排",
+            "category": "归属",
+            "status": "原文支持",
+            "explanation": "S002写明“市交通委副主任陈立介绍了本轮资金安排”。",
+            "suggestion": "保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "市交通委副主任陈立介绍了本轮资金安排"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F007",
+            "start": 63,
+            "end": 79,
+            "draft_quote": "并说明第二批设备采购已经完成招标",
+            "category": "归属",
+            "status": "原文支持",
+            "explanation": "S002中“并说明第二批设备采购已经完成招标”的主语承接陈立。",
+            "suggestion": "保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "市交通委副主任陈立介绍了本轮资金安排，并说明第二批设备采购已经完成招标"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F008",
+            "start": 66,
+            "end": 79,
+            "draft_quote": "第二批设备采购已经完成招标",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "S002明确为“第二批设备采购已经完成招标”。",
+            "suggestion": "保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "第二批设备采购已经完成招标"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "在市域交通数字化推进会上，市交通委信息中心主任周敏表示，年内将完成三批路口信号优化。"
+          },
+          {
+            "id": "S002",
+            "text": "市交通委副主任陈立介绍了本轮资金安排，并说明第二批设备采购已经完成招标。"
+          }
+        ],
+        "elapsed_seconds": 5.74,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,936 词元，输出 847 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 8 条可逐条对照的断言",
+            "elapsed": 2.93,
+            "total": 8,
+            "ok": 8
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，8 条命中候选",
+            "elapsed": 0.0,
+            "total": 8,
+            "ok": 8
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "8/8 条通过逐字校验",
+            "elapsed": 2.81,
+            "total": 8,
+            "ok": 8
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "8 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 8,
+            "ok": 8
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1936,
+          "completion_tokens": 847,
+          "total_tokens": 2783
+        },
+        "agent_metrics": {
+          "claims": 8,
+          "retrieved": 8,
+          "accepted_first_pass": 8,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 2,
+          "unrepresented_sentences": 0
+        }
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "市交通委副主任陈立表示",
+          "expect": "存在冲突",
+          "category": "引语",
+          "type": "引语归属错误",
+          "correct": "该表态出自市交通委信息中心主任周敏"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 5.74,
+      "clean_reviews": 0,
+      "clean_findings": 8,
       "clean_false_alarms": 0
     },
     {
@@ -65,16 +1431,293 @@
       "kind": "synthetic",
       "annotations": 1,
       "located_annotations": 1,
-      "detected": 1,
+      "detected": 0,
       "flagged": 1,
       "false_alarms": 1,
-      "findings": 3,
-      "elapsed": 3.31,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [
+        "F001"
+      ],
+      "findings": 1,
+      "elapsed": 2.32,
       "locate_ok": true,
       "status_counts": {
-        "存在冲突": 3
+        "存在冲突": 1
       },
-      "clean_findings": 4,
+      "bad_report": {
+        "id": "795d053bce",
+        "created_at": "2026-12-01T17:59:47+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。\n\n管委会已要求建设单位在两个月内完成整改。",
+        "draft": "园区管委会表示，二期厂房竣工验收已通过，具备交付条件。",
+        "fingerprint": "c18f17ba8ccf7f5b07a7520c4c2129caa4e89a07c94a8a163b6d19d0874b9b9b",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 26,
+            "draft_quote": "园区管委会表示，二期厂房竣工验收已通过，具备交付条件",
+            "category": "归属",
+            "status": "存在冲突",
+            "explanation": "候选片段S001明确由园区管委会表态，内容为竣工验收“尚未通过”、暂不具备交付条件，与断言“已通过、具备交付条件”否定被反转、事实值相反。",
+            "suggestion": "将断言改为与原文一致的否定表述：园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。"
+          },
+          {
+            "id": "S002",
+            "text": "管委会已要求建设单位在两个月内完成整改。"
+          }
+        ],
+        "elapsed_seconds": 2.32,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,141 词元，输出 176 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 1 条可逐条对照的断言",
+            "elapsed": 1.44,
+            "total": 1,
+            "ok": 1
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，1 条命中候选",
+            "elapsed": 0.0,
+            "total": 1,
+            "ok": 1
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "1/1 条通过逐字校验",
+            "elapsed": 0.89,
+            "total": 1,
+            "ok": 1
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "1 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 1,
+            "ok": 1
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1141,
+          "completion_tokens": 176,
+          "total_tokens": 1317
+        },
+        "agent_metrics": {
+          "claims": 1,
+          "retrieved": 1,
+          "accepted_first_pass": 1,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 1,
+          "unrepresented_sentences": 0
+        }
+      },
+      "clean_report": {
+        "id": "a15981fda7",
+        "created_at": "2026-12-01T17:59:50+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。\n\n管委会已要求建设单位在两个月内完成整改。",
+        "draft": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。\n\n管委会已要求建设单位在两个月内完成整改。",
+        "fingerprint": "74df0cf66f039a8089d8f972ce5010742b315127fbeeba863c5c0c55cf0cf5b6",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 29,
+            "draft_quote": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件",
+            "category": "归属",
+            "status": "原文支持",
+            "explanation": "候选片段S001明确显示园区管委会作出该表态，引文逐字一致。",
+            "suggestion": "无需修改，原文可直接支持。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 8,
+            "end": 20,
+            "draft_quote": "二期厂房竣工验收尚未通过",
+            "category": "否定",
+            "status": "原文支持",
+            "explanation": "S001原文含“竣工验收尚未通过”，否定成分“尚未”存在，直接支持该断言。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F003",
+            "start": 21,
+            "end": 29,
+            "draft_quote": "暂不具备交付条件",
+            "category": "否定",
+            "status": "原文支持",
+            "explanation": "S001原文含“暂不具备交付条件”，直接支持。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F004",
+            "start": 32,
+            "end": 51,
+            "draft_quote": "管委会已要求建设单位在两个月内完成整改",
+            "category": "归属",
+            "status": "原文支持",
+            "explanation": "S002原文明确以管委会为主体，表述已要求建设单位在两个月内完成整改。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "管委会已要求建设单位在两个月内完成整改。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F005",
+            "start": 43,
+            "end": 51,
+            "draft_quote": "两个月内完成整改",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "S002原文明确整改期限为“两个月内”。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "管委会已要求建设单位在两个月内完成整改。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "园区管委会表示，二期厂房竣工验收尚未通过，暂不具备交付条件。"
+          },
+          {
+            "id": "S002",
+            "text": "管委会已要求建设单位在两个月内完成整改。"
+          }
+        ],
+        "elapsed_seconds": 3.35,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,526 词元，输出 534 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 5 条可逐条对照的断言",
+            "elapsed": 1.33,
+            "total": 5,
+            "ok": 5
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，5 条命中候选",
+            "elapsed": 0.0,
+            "total": 5,
+            "ok": 5
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "5/5 条通过逐字校验",
+            "elapsed": 2.02,
+            "total": 5,
+            "ok": 5
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "5 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 5,
+            "ok": 5
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1526,
+          "completion_tokens": 534,
+          "total_tokens": 2060
+        },
+        "agent_metrics": {
+          "claims": 5,
+          "retrieved": 5,
+          "accepted_first_pass": 5,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 2,
+          "unrepresented_sentences": 0
+        }
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "竣工验收已通过",
+          "expect": "存在冲突",
+          "category": "否定",
+          "type": "否定被反转",
+          "correct": "原文为竣工验收尚未通过"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 3.35,
+      "clean_reviews": 0,
+      "clean_findings": 5,
       "clean_false_alarms": 0
     },
     {
@@ -86,14 +1729,256 @@
       "detected": 1,
       "flagged": 1,
       "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
       "findings": 2,
-      "elapsed": 2.53,
+      "elapsed": 3.89,
       "locate_ok": true,
       "status_counts": {
         "存在冲突": 1,
         "原文支持": 1
       },
-      "clean_findings": 3,
+      "bad_report": {
+        "id": "cc94d15243",
+        "created_at": "2026-12-01T17:59:54+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "本次试点在东部地区6个省份开展，尚未覆盖全国。\n\n试点周期为2025年3月至2026年3月。",
+        "draft": "本次试点已覆盖全国6个省份，试点周期为2025年3月至2026年3月。",
+        "fingerprint": "194344dee671fe4e5f673993b2c0dfe733b7c4fee34bc315170e44761043e059",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 13,
+            "draft_quote": "本次试点已覆盖全国6个省份",
+            "category": "范围",
+            "status": "存在冲突",
+            "explanation": "候选片段限定试点在东部地区6个省份开展，并明确尚未覆盖全国；断言称已覆盖全国6个省份，把范围扩大为全国，与原文冲突。",
+            "suggestion": "改为“本次试点在东部地区6个省份开展，尚未覆盖全国”。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "本次试点在东部地区6个省份开展，尚未覆盖全国。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 14,
+            "end": 34,
+            "draft_quote": "试点周期为2025年3月至2026年3月",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "候选片段逐字给出试点周期为2025年3月至2026年3月，与断言一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "试点周期为2025年3月至2026年3月。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "本次试点在东部地区6个省份开展，尚未覆盖全国。"
+          },
+          {
+            "id": "S002",
+            "text": "试点周期为2025年3月至2026年3月。"
+          }
+        ],
+        "elapsed_seconds": 3.89,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,260 词元，输出 283 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 2 条可逐条对照的断言",
+            "elapsed": 1.58,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，2 条命中候选",
+            "elapsed": 0.0,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "2/2 条通过逐字校验",
+            "elapsed": 2.32,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "2 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 2,
+            "ok": 2
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1260,
+          "completion_tokens": 283,
+          "total_tokens": 1543
+        },
+        "agent_metrics": {
+          "claims": 2,
+          "retrieved": 2,
+          "accepted_first_pass": 2,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 1,
+          "unrepresented_sentences": 0
+        }
+      },
+      "clean_report": {
+        "id": "169922c0a7",
+        "created_at": "2026-12-01T17:59:56+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "本次试点在东部地区6个省份开展，尚未覆盖全国。\n\n试点周期为2025年3月至2026年3月。",
+        "draft": "本次试点在东部地区6个省份开展，尚未覆盖全国。\n\n试点周期为2025年3月至2026年3月。",
+        "fingerprint": "0636eafed2310d26ca053bba134fca15eb521aa463e87b7a1b80387f93e42d5a",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 23,
+            "draft_quote": "本次试点在东部地区6个省份开展，尚未覆盖全国。",
+            "category": "范围",
+            "status": "原文支持",
+            "explanation": "候选片段S001逐字写明试点在东部地区6个省份开展且尚未覆盖全国，与断言完全一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "本次试点在东部地区6个省份开展，尚未覆盖全国。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 25,
+            "end": 46,
+            "draft_quote": "试点周期为2025年3月至2026年3月。",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "候选片段S002逐字给出试点周期为2025年3月至2026年3月，与断言日期一致。",
+            "suggestion": "无需修改。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "试点周期为2025年3月至2026年3月。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "本次试点在东部地区6个省份开展，尚未覆盖全国。"
+          },
+          {
+            "id": "S002",
+            "text": "试点周期为2025年3月至2026年3月。"
+          }
+        ],
+        "elapsed_seconds": 2.09,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,287 词元，输出 296 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 2 条可逐条对照的断言",
+            "elapsed": 1.15,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，2 条命中候选",
+            "elapsed": 0.0,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "2/2 条通过逐字校验",
+            "elapsed": 0.94,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "2 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 2,
+            "ok": 2
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1287,
+          "completion_tokens": 296,
+          "total_tokens": 1583
+        },
+        "agent_metrics": {
+          "claims": 2,
+          "retrieved": 2,
+          "accepted_first_pass": 2,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 2,
+          "unrepresented_sentences": 0
+        }
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "已覆盖全国6个省份",
+          "expect": "存在冲突",
+          "category": "范围",
+          "type": "范围夸大",
+          "correct": "原文为东部地区6个省份，尚未覆盖全国"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 2.09,
+      "clean_reviews": 0,
+      "clean_findings": 2,
       "clean_false_alarms": 0
     },
     {
@@ -102,15 +1987,256 @@
       "kind": "synthetic",
       "annotations": 1,
       "located_annotations": 1,
-      "detected": 1,
+      "detected": 0,
       "flagged": 1,
-      "false_alarms": 0,
+      "false_alarms": 1,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [
+        "F001"
+      ],
       "findings": 1,
-      "elapsed": 2.22,
+      "elapsed": 2.5,
       "locate_ok": true,
       "status_counts": {
         "存在冲突": 1
       },
+      "bad_report": {
+        "id": "9881b346e4",
+        "created_at": "2026-12-01T17:59:59+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "研究院副院长韩冰负责该项目的技术评审，院长职位目前空缺。\n\n评审结果将在12月底公布。",
+        "draft": "研究院院长韩冰负责该项目的技术评审。",
+        "fingerprint": "f2e8ab95267d079752870761257acceff9f77d3b04648e5732b8f18f781f9da4",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 18,
+            "draft_quote": "研究院院长韩冰负责该项目的技术评审。",
+            "category": "归属",
+            "status": "存在冲突",
+            "explanation": "断言称技术评审由研究院院长韩冰负责；候选片段明确称负责技术评审的是研究院副院长韩冰，且院长职位空缺，主体职务不同。",
+            "suggestion": "将“研究院院长韩冰”改为“研究院副院长韩冰”，并避免暗示院长负责该项目。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "研究院副院长韩冰负责该项目的技术评审，院长职位目前空缺。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "研究院副院长韩冰负责该项目的技术评审，院长职位目前空缺。"
+          },
+          {
+            "id": "S002",
+            "text": "评审结果将在12月底公布。"
+          }
+        ],
+        "elapsed_seconds": 2.5,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,121 词元，输出 157 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 1 条可逐条对照的断言",
+            "elapsed": 1.09,
+            "total": 1,
+            "ok": 1
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，1 条命中候选",
+            "elapsed": 0.0,
+            "total": 1,
+            "ok": 1
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "1/1 条通过逐字校验",
+            "elapsed": 1.41,
+            "total": 1,
+            "ok": 1
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "1 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 1,
+            "ok": 1
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1121,
+          "completion_tokens": 157,
+          "total_tokens": 1278
+        },
+        "agent_metrics": {
+          "claims": 1,
+          "retrieved": 1,
+          "accepted_first_pass": 1,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 1,
+          "unrepresented_sentences": 0
+        }
+      },
+      "clean_report": {
+        "id": "c81873b967",
+        "created_at": "2026-12-01T18:00:02+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "研究院副院长韩冰负责该项目的技术评审，院长职位目前空缺。\n\n评审结果将在12月底公布。",
+        "draft": "研究院副院长韩冰负责该项目的技术评审，院长职位目前空缺。\n\n评审结果将在12月底公布。",
+        "fingerprint": "9ec908a219919e5757d8bfb97db4d427d2d4df95cf98bb4952b41404faf45ac0",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 18,
+            "draft_quote": "研究院副院长韩冰负责该项目的技术评审",
+            "category": "归属",
+            "status": "原文支持",
+            "explanation": "候选片段S001明确写明研究院副院长韩冰负责该项目的技术评审，与断言的主体和职务一致。",
+            "suggestion": "无需修改，保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "研究院副院长韩冰负责该项目的技术评审"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 19,
+            "end": 27,
+            "draft_quote": "院长职位目前空缺",
+            "category": "人物",
+            "status": "原文支持",
+            "explanation": "候选片段S001明确写明院长职位目前空缺，直接支持该断言。",
+            "suggestion": "无需修改，保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "院长职位目前空缺"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F003",
+            "start": 30,
+            "end": 42,
+            "draft_quote": "评审结果将在12月底公布",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "候选片段S002逐字写明评审结果将在12月底公布，直接支持该断言。",
+            "suggestion": "无需修改，保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "评审结果将在12月底公布。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "研究院副院长韩冰负责该项目的技术评审，院长职位目前空缺。"
+          },
+          {
+            "id": "S002",
+            "text": "评审结果将在12月底公布。"
+          }
+        ],
+        "elapsed_seconds": 3.26,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,317 词元，输出 319 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 3 条可逐条对照的断言",
+            "elapsed": 1.41,
+            "total": 3,
+            "ok": 3
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，3 条命中候选",
+            "elapsed": 0.0,
+            "total": 3,
+            "ok": 3
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "3/3 条通过逐字校验",
+            "elapsed": 1.86,
+            "total": 3,
+            "ok": 3
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "3 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 3,
+            "ok": 3
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1317,
+          "completion_tokens": 319,
+          "total_tokens": 1636
+        },
+        "agent_metrics": {
+          "claims": 3,
+          "retrieved": 3,
+          "accepted_first_pass": 3,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 2,
+          "unrepresented_sentences": 0
+        }
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "研究院院长韩冰",
+          "expect": "存在冲突",
+          "category": "人物",
+          "type": "职务错误",
+          "correct": "原文为副院长，院长职位空缺"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 3.26,
+      "clean_reviews": 0,
       "clean_findings": 3,
       "clean_false_alarms": 0
     },
@@ -123,13 +2249,255 @@
       "detected": 1,
       "flagged": 1,
       "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
       "findings": 2,
-      "elapsed": 2.39,
+      "elapsed": 3.34,
       "locate_ok": true,
       "status_counts": {
         "存在冲突": 1,
         "原文支持": 1
       },
+      "bad_report": {
+        "id": "6f5fd47f40",
+        "created_at": "2026-12-01T18:00:05+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "该产品在行业协会组织的同类测评中排名第三。\n\n测评共覆盖12家企业。",
+        "draft": "该产品在行业协会组织的同类测评中排名第一，测评共覆盖12家企业。",
+        "fingerprint": "d1292a399fd9fad01ac0f0afff4ff2b1e7f32be353e683c5d8dbb5ad001e3608",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 20,
+            "draft_quote": "该产品在行业协会组织的同类测评中排名第一",
+            "category": "比较",
+            "status": "存在冲突",
+            "explanation": "候选片段明确写明该产品在同一测评中排名第三，而断言称排名第一，两者事实值冲突。",
+            "suggestion": "将断言改为“排名第三”，或核对原始测评结果后再定稿。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "该产品在行业协会组织的同类测评中排名第三。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 21,
+            "end": 31,
+            "draft_quote": "测评共覆盖12家企业",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "候选片段逐字写明测评共覆盖12家企业，直接支持该断言。",
+            "suggestion": "无需修改，可保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "测评共覆盖12家企业。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "该产品在行业协会组织的同类测评中排名第三。"
+          },
+          {
+            "id": "S002",
+            "text": "测评共覆盖12家企业。"
+          }
+        ],
+        "elapsed_seconds": 3.34,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,218 词元，输出 243 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 2 条可逐条对照的断言",
+            "elapsed": 1.38,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，2 条命中候选",
+            "elapsed": 0.0,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "2/2 条通过逐字校验",
+            "elapsed": 1.95,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "2 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 2,
+            "ok": 2
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1218,
+          "completion_tokens": 243,
+          "total_tokens": 1461
+        },
+        "agent_metrics": {
+          "claims": 2,
+          "retrieved": 2,
+          "accepted_first_pass": 2,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 1,
+          "unrepresented_sentences": 0
+        }
+      },
+      "clean_report": {
+        "id": "1ca73c7612",
+        "created_at": "2026-12-01T18:00:09+08:00",
+        "mode": "智能体 · 纯模型",
+        "source": "该产品在行业协会组织的同类测评中排名第三。\n\n测评共覆盖12家企业。",
+        "draft": "该产品在行业协会组织的同类测评中排名第三。\n\n测评共覆盖12家企业。",
+        "fingerprint": "699433dd5cb93ef7b915c0567839c1de011cc0f3ee0348cdb56ca1ad4b34afea",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 21,
+            "draft_quote": "该产品在行业协会组织的同类测评中排名第三。",
+            "category": "比较",
+            "status": "原文支持",
+            "explanation": "候选片段S001逐字给出该产品在行业协会组织的同类测评中排名第三，直接支持断言。",
+            "suggestion": "无需修改，保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "该产品在行业协会组织的同类测评中排名第三。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 23,
+            "end": 34,
+            "draft_quote": "测评共覆盖12家企业。",
+            "category": "数字",
+            "status": "原文支持",
+            "explanation": "候选片段S002明确写明测评共覆盖12家企业，直接支持断言中的数字。",
+            "suggestion": "无需修改，保留原文表述。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "测评共覆盖12家企业。"
+              }
+            ],
+            "method": "智能体 · 引用已校验",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "该产品在行业协会组织的同类测评中排名第三。"
+          },
+          {
+            "id": "S002",
+            "text": "测评共覆盖12家企业。"
+          }
+        ],
+        "elapsed_seconds": 3.41,
+        "warnings": [
+          "智能体的每条结论都由代码对原文做了逐字复核；引文存在不等于推理正确，发布决定仍需人工确认。",
+          "本次调用模型 2 次，输入 1,223 词元，输出 228 词元。",
+          "断言覆盖情况仅表示定位涉及哪些句段，不表示句内全部事实已核验。"
+        ],
+        "model": "deepseek-chat",
+        "sample_metadata": {},
+        "trace": [
+          {
+            "stage": "规划 · 抽取可核验断言",
+            "detail": "从稿件中抽出 2 条可逐条对照的断言",
+            "elapsed": 1.9,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "检索 · 定位候选证据",
+            "detail": "为每条断言检索至多 4 段资料，2 条命中候选",
+            "elapsed": 0.0,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "判定 · 限定证据下的事实判断",
+            "detail": "2/2 条通过逐字校验",
+            "elapsed": 1.51,
+            "total": 2,
+            "ok": 2
+          },
+          {
+            "stage": "汇总 · 生成可回查报告",
+            "detail": "2 条核对项，0 条经降级处理",
+            "elapsed": 0.0,
+            "total": 2,
+            "ok": 2
+          }
+        ],
+        "usage": {
+          "calls": 2,
+          "prompt_tokens": 1223,
+          "completion_tokens": 228,
+          "total_tokens": 1451
+        },
+        "agent_metrics": {
+          "claims": 2,
+          "retrieved": 2,
+          "accepted_first_pass": 2,
+          "repair_attempted": 0,
+          "repair_fixed": 0,
+          "downgraded": 0,
+          "verdict_acceptance": 1.0,
+          "sentences": 2,
+          "unrepresented_sentences": 0
+        }
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "排名第一",
+          "expect": "存在冲突",
+          "category": "比较",
+          "type": "名次错误",
+          "correct": "原文为排名第三"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 3.41,
+      "clean_reviews": 0,
       "clean_findings": 2,
       "clean_false_alarms": 0
     }
@@ -137,43 +2505,49 @@
   "aggregate": {
     "cases": 7,
     "annotations": 13,
-    "detected": 11,
+    "detected": 9,
     "flagged": 13,
-    "false_alarms": 1,
-    "precision": 0.9167,
-    "recall": 0.8462,
-    "f1": 0.88,
+    "false_alarms": 2,
+    "error_draft_false_alarms": 2,
+    "precision": 0.8182,
+    "recall": 0.6923,
+    "f1": 0.75,
     "flag_rate": 1.0,
     "clean_controls": 7,
-    "clean_findings": 30,
+    "documents": 14,
+    "clean_findings": 33,
     "clean_false_alarms": 0,
     "clean_false_alarm_rate": 0.0,
+    "clean_review_items": 0,
     "locate_ok": true,
-    "avg_seconds": 3.37,
-    "wall_seconds": 45.69
+    "avg_seconds": 3.537,
+    "wall_seconds": 49.54
   },
   "meta": {
     "mode": "agent",
     "label": "智能体 · 纯模型",
-    "run_at": "2026-12-01T14:49:46+08:00",
+    "run_at": "2026-12-01T18:00:09+08:00",
     "model": "deepseek-chat",
+    "dataset": "regression",
     "cases": 7,
     "official_cases": 2,
     "synthetic_cases": 5,
     "annotated_errors": 13,
     "clean_controls": 7,
-    "verified_on": "2026-12-01",
+    "dataset_sha256": "c05d0c3a7574bca93f9eb741f629276118900131a8b7546884d76e1e59fa10a9",
+    "limitations": "已用于开发或验收的受控样例，非独立业务盲测；结构化匹配仍需人工审查推理。",
+    "partial": false,
     "usage": {
       "calls": 28,
-      "prompt_tokens": 22466,
-      "completion_tokens": 7255,
-      "total_tokens": 29721
+      "prompt_tokens": 22897,
+      "completion_tokens": 6993,
+      "total_tokens": 29890
     },
     "usage_per_document": {
-      "calls": 4,
-      "prompt_tokens": 3209,
-      "completion_tokens": 1036,
-      "total_tokens": 4246
+      "calls": 2.0,
+      "prompt_tokens": 1635.5,
+      "completion_tokens": 499.5,
+      "total_tokens": 2135.0
     }
   }
 }

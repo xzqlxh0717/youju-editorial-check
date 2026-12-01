@@ -44,6 +44,10 @@ def load_demo(path: Path = DEMO_PATH) -> tuple[Report | None, dict]:
                         usage=dict(raw.get("usage", {})), agent_metrics=dict(raw.get("agent_metrics", {})))
     except (OSError, ValueError, KeyError, TypeError):
         return None, {}
+    archive_warning = (f"示例运行记录：{raw.get('created_at', '')[:10]} 用 {raw.get('model', '')} 实际跑出的结果，"
+                       "载入时没有发起模型调用。词元用量、耗时与引文校验均为那一次的真实读数。")
+    if archive_warning not in report.warnings:
+        report.warnings.append(archive_warning)
     meta = {"note": payload.get("note", ""), "recorded_at": payload.get("recorded_at", ""),
             "model": payload.get("model", "")}
     return report, meta

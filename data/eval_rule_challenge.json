@@ -1,0 +1,3721 @@
+{
+  "scorer_version": "2.1",
+  "matching": {
+    "one_to_one": true,
+    "status_and_category_required": true,
+    "minimum_span_iou": 0.25,
+    "conflict_requires_verbatim_evidence": true,
+    "note": "结构化匹配不证明推理正确，判断理由仍需人工复核；不是业务准确率。"
+  },
+  "rows": [
+    {
+      "id": "speaker_digit",
+      "label": "挑战 · speaker_digit",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 0,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "原文支持": 1
+      },
+      "bad_report": {
+        "id": "304cfe63a5",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "信息中心主任周敏表示，年内将完成3批路口优化。\n副主任陈立介绍资金安排。",
+        "draft": "副主任陈立表示，年内将完成3批路口优化。",
+        "fingerprint": "7a263641b0541fc8ae4b77c979db46ccf242e781b1db5040ac1d16ad40617bb2",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 13,
+            "end": 14,
+            "draft_quote": "3",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "年内将完成3批路口优化"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "信息中心主任周敏表示，年内将完成3批路口优化。"
+          },
+          {
+            "id": "S002",
+            "text": "副主任陈立介绍资金安排。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "a49b73ffee",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "信息中心主任周敏表示，年内将完成3批路口优化。\n副主任陈立介绍资金安排。",
+        "draft": "信息中心主任周敏表示，年内将完成3批路口优化。",
+        "fingerprint": "33af134433d4dc2573ede3b3f81d28453834c2f6e4ca1f9b0a513686d344a1b5",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 16,
+            "end": 17,
+            "draft_quote": "3",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "年内将完成3批路口优化"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "信息中心主任周敏表示，年内将完成3批路口优化。"
+          },
+          {
+            "id": "S002",
+            "text": "副主任陈立介绍资金安排。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "副主任陈立表示，年内将完成3批路口优化",
+          "expect": "存在冲突",
+          "category": "归属",
+          "type": "speaker_digit"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "speaker_date",
+      "label": "挑战 · speaker_date",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 0,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "原文支持": 1
+      },
+      "bad_report": {
+        "id": "ae65623df9",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "林岚表示，培训于2026年12月5日开始。\n赵明负责公布报名名单。",
+        "draft": "赵明表示，培训于2026年12月5日开始。",
+        "fingerprint": "f61bb329c2b5413f24b4c7bb3190476e5551ec56a6930ffd8813ecb65e3a0d5a",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 8,
+            "end": 18,
+            "draft_quote": "2026年12月5日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "培训于2026年12月5日开始"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "林岚表示，培训于2026年12月5日开始。"
+          },
+          {
+            "id": "S002",
+            "text": "赵明负责公布报名名单。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "fe150a8a54",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "林岚表示，培训于2026年12月5日开始。\n赵明负责公布报名名单。",
+        "draft": "林岚表示，培训于2026年12月5日开始。",
+        "fingerprint": "3055754dfc28c6388b2edb3e73d2acd57e3658e336b3f982e3f305ce070f3150",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 8,
+            "end": 18,
+            "draft_quote": "2026年12月5日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "培训于2026年12月5日开始"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "林岚表示，培训于2026年12月5日开始。"
+          },
+          {
+            "id": "S002",
+            "text": "赵明负责公布报名名单。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "赵明表示，培训于2026年12月5日开始",
+          "expect": "存在冲突",
+          "category": "归属",
+          "type": "speaker_date"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "speaker_quote",
+      "label": "挑战 · speaker_quote",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 0,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "原文支持": 1
+      },
+      "bad_report": {
+        "id": "5e7adcccd7",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "研究员宋宁说：“样机已经进入测试阶段。”\n工程师许航负责材料采购。",
+        "draft": "工程师许航说：“样机已经进入测试阶段。”",
+        "fingerprint": "58effa3d56370a4f782e2eeeaca9e0ed688d7a700d4f6a525c9fd4482266b269",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 8,
+            "end": 19,
+            "draft_quote": "样机已经进入测试阶段。",
+            "category": "直接引语",
+            "status": "原文支持",
+            "explanation": "引语文字可以在原始资料中逐字找到；发言人归属仍需人工核实。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "样机已经进入测试阶段。"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "研究员宋宁说：“样机已经进入测试阶段。”"
+          },
+          {
+            "id": "S002",
+            "text": "工程师许航负责材料采购。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "8b0a1a3f9e",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "研究员宋宁说：“样机已经进入测试阶段。”\n工程师许航负责材料采购。",
+        "draft": "研究员宋宁说：“样机已经进入测试阶段。”",
+        "fingerprint": "84472d2b4a88692dfe064a4c9a397fcdda2f437b4ab2bc665466b3f43fb7ba30",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 8,
+            "end": 19,
+            "draft_quote": "样机已经进入测试阶段。",
+            "category": "直接引语",
+            "status": "原文支持",
+            "explanation": "引语文字可以在原始资料中逐字找到；发言人归属仍需人工核实。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "样机已经进入测试阶段。"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "研究员宋宁说：“样机已经进入测试阶段。”"
+          },
+          {
+            "id": "S002",
+            "text": "工程师许航负责材料采购。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "工程师许航说：“样机已经进入测试阶段。”",
+          "expect": "存在冲突",
+          "category": "归属",
+          "type": "speaker_quote"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "speaker_company",
+      "label": "挑战 · speaker_company",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "264d327930",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "甲公司宣布将开放接口。\n乙公司表示将继续开展封闭测试。",
+        "draft": "乙公司宣布将开放接口。",
+        "fingerprint": "a35938425eeb849a2b1158acbf9f6a2aaefc389af33a3c62e5a8dd96c08a3641",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 11,
+            "draft_quote": "乙公司宣布将开放接口。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "甲公司宣布将开放接口。"
+          },
+          {
+            "id": "S002",
+            "text": "乙公司表示将继续开展封闭测试。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "945f992722",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "甲公司宣布将开放接口。\n乙公司表示将继续开展封闭测试。",
+        "draft": "甲公司宣布将开放接口。",
+        "fingerprint": "aec8097322c2ea99f56c075fa0fc94b53add8aa9013dfdb8de2e4a1744f6bdd6",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 11,
+            "draft_quote": "甲公司宣布将开放接口。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "甲公司宣布将开放接口"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "甲公司宣布将开放接口。"
+          },
+          {
+            "id": "S002",
+            "text": "乙公司表示将继续开展封闭测试。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "乙公司宣布将开放接口",
+          "expect": "存在冲突",
+          "category": "归属",
+          "type": "speaker_company"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "speaker_promise",
+      "label": "挑战 · speaker_promise",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "7832ae5243",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "校长介绍校园建设进展。\n教务主任承诺本学期开放自习室。",
+        "draft": "校长承诺本学期开放自习室。",
+        "fingerprint": "691700eeaab0141a31df1fb5341e6775f37b3a15385c998321429dba473c357e",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 13,
+            "draft_quote": "校长承诺本学期开放自习室。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "校长介绍校园建设进展。"
+          },
+          {
+            "id": "S002",
+            "text": "教务主任承诺本学期开放自习室。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "52166ec2fd",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "校长介绍校园建设进展。\n教务主任承诺本学期开放自习室。",
+        "draft": "教务主任承诺本学期开放自习室。",
+        "fingerprint": "9d0fa0094953220de9ecb6a0d5ececb965a8dc9e0f38edcf1dff83ae36c39aec",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 15,
+            "draft_quote": "教务主任承诺本学期开放自习室。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "教务主任承诺本学期开放自习室"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "校长介绍校园建设进展。"
+          },
+          {
+            "id": "S002",
+            "text": "教务主任承诺本学期开放自习室。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "校长承诺本学期开放自习室",
+          "expect": "存在冲突",
+          "category": "归属",
+          "type": "speaker_promise"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "negation_number",
+      "label": "挑战 · negation_number",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 0,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "原文支持": 1
+      },
+      "bad_report": {
+        "id": "077b6d2ce2",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "该设备完成20次试运行，尚未获得验收批准。",
+        "draft": "该设备完成20次试运行，已获得验收批准。",
+        "fingerprint": "73e7d9a19a1f8a9a3508c81d8d902822017d7e22d14e8bb0b79826300c8ecfcc",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 5,
+            "end": 7,
+            "draft_quote": "20",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "该设备完成20次试运行"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "该设备完成20次试运行，尚未获得验收批准。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "3e5b1dfd94",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "该设备完成20次试运行，尚未获得验收批准。",
+        "draft": "该设备完成20次试运行，尚未获得验收批准。",
+        "fingerprint": "fda6210a8de215794d4c9321e27fee4be54c5f999c7d41620abeb21675fac0f3",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 5,
+            "end": 7,
+            "draft_quote": "20",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "该设备完成20次试运行"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "该设备完成20次试运行，尚未获得验收批准。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "已获得验收批准",
+          "expect": "存在冲突",
+          "category": "否定",
+          "type": "negation_number"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "negation_condition",
+      "label": "挑战 · negation_condition",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "ff5d964c34",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "候选人通过笔试，但尚未通过面试。",
+        "draft": "候选人通过笔试，也已通过面试。",
+        "fingerprint": "3b0e227f81c3c0e2109ec92fb114e0fd46bd140965ef4b8887eb4cbb7bae8539",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 15,
+            "draft_quote": "候选人通过笔试，也已通过面试。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "候选人通过笔试，但尚未通过面试。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "bbc04ea898",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "候选人通过笔试，但尚未通过面试。",
+        "draft": "候选人通过笔试，但尚未通过面试。",
+        "fingerprint": "a220604155d689c421c96f1d9c658961ac96979fb5f33b8b903c9f5561665863",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 16,
+            "draft_quote": "候选人通过笔试，但尚未通过面试。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "候选人通过笔试，但尚未通过面试"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "候选人通过笔试，但尚未通过面试。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "已通过面试",
+          "expect": "存在冲突",
+          "category": "否定",
+          "type": "negation_condition"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "negation_permission",
+      "label": "挑战 · negation_permission",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "df8d621610",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "展品可供现场观看，不允许拍照。",
+        "draft": "展品可供现场观看，并允许拍照。",
+        "fingerprint": "c81b7291b6ca94d61ac76ff3f747e7105cac36bdf909957d4b5b0f413f354438",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 15,
+            "draft_quote": "展品可供现场观看，并允许拍照。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "展品可供现场观看，不允许拍照。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "620fa60db1",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "展品可供现场观看，不允许拍照。",
+        "draft": "展品可供现场观看，不允许拍照。",
+        "fingerprint": "b575ad25e052f4e3e67aaf30fd13c3b81bff500f7a3d5a367c9a51ee01b139b8",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 15,
+            "draft_quote": "展品可供现场观看，不允许拍照。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "展品可供现场观看，不允许拍照"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "展品可供现场观看，不允许拍照。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "允许拍照",
+          "expect": "存在冲突",
+          "category": "否定",
+          "type": "negation_permission"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "negation_delivery",
+      "label": "挑战 · negation_delivery",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "7ae79e86f9",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "项目主体工程已经完工，但不具备交付条件。",
+        "draft": "项目主体工程已经完工，具备交付条件。",
+        "fingerprint": "988ae86660544879b3fe39104895be9a802a09f5ace3d50f56549e9458cf81cc",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 18,
+            "draft_quote": "项目主体工程已经完工，具备交付条件。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "项目主体工程已经完工，但不具备交付条件。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "ca8fcf21f1",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "项目主体工程已经完工，但不具备交付条件。",
+        "draft": "项目主体工程已经完工，但不具备交付条件。",
+        "fingerprint": "31f4a418973c7a9ba6508f225395ddcc40c552ccc18ab29745d9dfb8ec13c458",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 20,
+            "draft_quote": "项目主体工程已经完工，但不具备交付条件。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "项目主体工程已经完工，但不具备交付条件"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "项目主体工程已经完工，但不具备交付条件。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "具备交付条件",
+          "expect": "存在冲突",
+          "category": "否定",
+          "type": "negation_delivery"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "negation_safety",
+      "label": "挑战 · negation_safety",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "31282b8b3a",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "测试未发现电池漏液现象。",
+        "draft": "测试发现电池漏液现象。",
+        "fingerprint": "2420af40d4484b6a324690687206c1e37ffb565fb1f3e102f583a179bd31ace5",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 11,
+            "draft_quote": "测试发现电池漏液现象。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "测试未发现电池漏液现象。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "c7925a144b",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "测试未发现电池漏液现象。",
+        "draft": "测试未发现电池漏液现象。",
+        "fingerprint": "49fa6dc9e8d89e261c5e43c0e18315191821952fb9d30375ab1088943e49d9a4",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 12,
+            "draft_quote": "测试未发现电池漏液现象。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "测试未发现电池漏液现象"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "测试未发现电池漏液现象。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "发现电池漏液现象",
+          "expect": "存在冲突",
+          "category": "否定",
+          "type": "negation_safety"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "scope_provinces",
+      "label": "挑战 · scope_provinces",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "6c3140fa79",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "服务目前只在东部6个省份试点，尚未全国推广。",
+        "draft": "服务已在全国6个省份推广。",
+        "fingerprint": "a3cee80510d767fcb1c0b8b806b785e0bf75a5166f5fd13f221f3caf6b42e0eb",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 6,
+            "end": 8,
+            "draft_quote": "6个",
+            "category": "数字与单位",
+            "status": "待人工核实",
+            "explanation": "没有找到上下文足够接近的同类数据，需人工确认对应指标。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "服务目前只在东部6个省份试点，尚未全国推广。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "d752d99bdc",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "服务目前只在东部6个省份试点，尚未全国推广。",
+        "draft": "服务目前只在东部6个省份试点。",
+        "fingerprint": "00a8ab3f8e1e42251aecff4924d29313740f870a0d163334f8a065757cb98272",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 8,
+            "end": 10,
+            "draft_quote": "6个",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "服务目前只在东部6个省份试点"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "服务目前只在东部6个省份试点，尚未全国推广。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "已在全国6个省份推广",
+          "expect": "存在冲突",
+          "category": "范围",
+          "type": "scope_provinces"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "scope_optional",
+      "label": "挑战 · scope_optional",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "42106d3fc9",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "本轮培训为自愿参加，不要求全体员工参加。",
+        "draft": "本轮培训要求全体员工参加。",
+        "fingerprint": "3214774444dc528fca9c2cb08e253fc4329cec506a795e0ef866ef503c63c018",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 13,
+            "draft_quote": "本轮培训要求全体员工参加。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "本轮培训为自愿参加，不要求全体员工参加。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "019bcffb9b",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "本轮培训为自愿参加，不要求全体员工参加。",
+        "draft": "本轮培训为自愿参加。",
+        "fingerprint": "cb07e1cdf3319f1c1976869736509fbb601f6b2bbcdb3c1c7ad6b4dd6f8e5c34",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 10,
+            "draft_quote": "本轮培训为自愿参加。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "本轮培训为自愿参加"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "本轮培训为自愿参加，不要求全体员工参加。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "要求全体员工参加",
+          "expect": "存在冲突",
+          "category": "范围",
+          "type": "scope_optional"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "scope_sample",
+      "label": "挑战 · scope_sample",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "bdb31543ee",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "满意度调查仅覆盖受访的社区居民，未调查全市居民。",
+        "draft": "满意度调查覆盖全市居民。",
+        "fingerprint": "beaf8c78f097a498023130408c1e8c0826421cf5378cfa0dc364bb028ac6020a",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 12,
+            "draft_quote": "满意度调查覆盖全市居民。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "满意度调查仅覆盖受访的社区居民，未调查全市居民。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "957b425644",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "满意度调查仅覆盖受访的社区居民，未调查全市居民。",
+        "draft": "满意度调查仅覆盖受访的社区居民。",
+        "fingerprint": "e962e42fd899c5a630947eeb09b9ffb9398774f875cad0a4a59856693374e07f",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 16,
+            "draft_quote": "满意度调查仅覆盖受访的社区居民。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "满意度调查仅覆盖受访的社区居民"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "满意度调查仅覆盖受访的社区居民，未调查全市居民。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "覆盖全市居民",
+          "expect": "存在冲突",
+          "category": "范围",
+          "type": "scope_sample"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "scope_age",
+      "label": "挑战 · scope_age",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "732f88ed76",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "该活动面向成年居民开放，未对未成年人开放。",
+        "draft": "该活动面向所有年龄居民开放。",
+        "fingerprint": "efa5c4a1a7904d73addf67ad85bac5bdc03d3e892ed274902ba042c24c619078",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 14,
+            "draft_quote": "该活动面向所有年龄居民开放。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "该活动面向成年居民开放，未对未成年人开放。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "66c91c79af",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "该活动面向成年居民开放，未对未成年人开放。",
+        "draft": "该活动面向成年居民开放。",
+        "fingerprint": "6a3c0a48fce292b60e761cdf6386408846e0c0db76a2ab2c94e1b93105b18c27",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 12,
+            "draft_quote": "该活动面向成年居民开放。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "该活动面向成年居民开放"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "该活动面向成年居民开放，未对未成年人开放。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "所有年龄居民",
+          "expect": "存在冲突",
+          "category": "范围",
+          "type": "scope_age"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "scope_rank",
+      "label": "挑战 · scope_rank",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "7a70932ed5",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "这款产品在本次测评中排名第三。",
+        "draft": "这款产品在本次测评中排名第一。",
+        "fingerprint": "5668ab22140bde18771b6579ad2e23f763731fa468cf54565d266126982fb9f7",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 15,
+            "draft_quote": "这款产品在本次测评中排名第一。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "这款产品在本次测评中排名第三。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "c04d70e72b",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "这款产品在本次测评中排名第三。",
+        "draft": "这款产品在本次测评中排名第三。",
+        "fingerprint": "15be3d26ce9089b49cd897676733a37e82edd03b16af0e56954a8714b1621866",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 15,
+            "draft_quote": "这款产品在本次测评中排名第三。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "这款产品在本次测评中排名第三"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "这款产品在本次测评中排名第三。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "排名第一",
+          "expect": "存在冲突",
+          "category": "比较",
+          "type": "scope_rank"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "title_deputy",
+      "label": "挑战 · title_deputy",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "fcc37b61d6",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "项目负责人是副院长杜颖，院长另有其人。",
+        "draft": "项目负责人是院长杜颖。",
+        "fingerprint": "053a9a239ace206ff2233fbd7151495a382ef5effe6ee7e355777ffe83a84f32",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 11,
+            "draft_quote": "项目负责人是院长杜颖。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "项目负责人是副院长杜颖，院长另有其人。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "91e094b0d3",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "项目负责人是副院长杜颖，院长另有其人。",
+        "draft": "项目负责人是副院长杜颖。",
+        "fingerprint": "495f574e41dbe794fa38a4f0b0f555cb2475252a48de7a21e4cef9da72a0cd71",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 12,
+            "draft_quote": "项目负责人是副院长杜颖。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "项目负责人是副院长杜颖"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "项目负责人是副院长杜颖，院长另有其人。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "院长杜颖",
+          "expect": "存在冲突",
+          "category": "人物",
+          "type": "title_deputy"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "title_former",
+      "label": "挑战 · title_former",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "9163ece849",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "杨青曾任研究所所长，现任顾问。",
+        "draft": "杨青现任研究所所长。",
+        "fingerprint": "b01421f0974d08175b6fa45e8d6358bad76017a6f048d8c9d4c5b7ce60d89ccf",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 10,
+            "draft_quote": "杨青现任研究所所长。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "杨青曾任研究所所长，现任顾问。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "756fa03ded",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "杨青曾任研究所所长，现任顾问。",
+        "draft": "杨青曾任研究所所长，现任顾问。",
+        "fingerprint": "b315756995d1dbc3028df925dfbf66135ffc31e27fa3109a6fe2f5af90becbe3",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 15,
+            "draft_quote": "杨青曾任研究所所长，现任顾问。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "杨青曾任研究所所长，现任顾问"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "杨青曾任研究所所长，现任顾问。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "现任研究所所长",
+          "expect": "存在冲突",
+          "category": "人物",
+          "type": "title_former"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "entity_direction",
+      "label": "挑战 · entity_direction",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "43372b7063",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "甲公司向乙公司提供检测服务。",
+        "draft": "乙公司向甲公司提供检测服务。",
+        "fingerprint": "0be42e9a0210743476a585d619b7e0c63a217c1820d0797ce7f2cea33af6e068",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 14,
+            "draft_quote": "乙公司向甲公司提供检测服务。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "甲公司向乙公司提供检测服务。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "4a8fda68d7",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "甲公司向乙公司提供检测服务。",
+        "draft": "甲公司向乙公司提供检测服务。",
+        "fingerprint": "6c7bae2c63b79b5dcd14a9ed9f245fde2d9c890416ba78a4b81f96a0085d55ed",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 14,
+            "draft_quote": "甲公司向乙公司提供检测服务。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "甲公司向乙公司提供检测服务"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "甲公司向乙公司提供检测服务。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "乙公司向甲公司提供检测服务",
+          "expect": "存在冲突",
+          "category": "人物",
+          "type": "entity_direction"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "conditional_future",
+      "label": "挑战 · conditional_future",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "83f40f0d49",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "若通过验收，项目才会向公众开放。目前仍在验收中。",
+        "draft": "项目已经向公众开放。",
+        "fingerprint": "ce4cb811f7db39639cc75da9dccf2d9f7943579b0d25e1fe8995c5c68d859cdf",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 10,
+            "draft_quote": "项目已经向公众开放。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "若通过验收，项目才会向公众开放。目前仍在验收中。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "43e788f2a8",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "若通过验收，项目才会向公众开放。目前仍在验收中。",
+        "draft": "项目目前仍在验收中，尚未向公众开放。",
+        "fingerprint": "4936d1dd2f8b1815d22fb9fd551da0c06d36e6b0d842b96afe380331dd584f7c",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 18,
+            "draft_quote": "项目目前仍在验收中，尚未向公众开放。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "若通过验收，项目才会向公众开放。目前仍在验收中。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "已经向公众开放",
+          "expect": "存在冲突",
+          "category": "因果",
+          "type": "conditional_future"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 1,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "causal_claim",
+      "label": "挑战 · causal_claim",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 0,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [],
+      "missed_annotations": [
+        0
+      ],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "9fc38bb949",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "报告只记录培训与销量同时增长，未证明因果关系。",
+        "draft": "报告证明培训导致销量增长。",
+        "fingerprint": "84f0deca5d19f269046618558ea5a67e77a89a29db443ac9b4f9eb60d4d963bd",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 13,
+            "draft_quote": "报告证明培训导致销量增长。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "报告只记录培训与销量同时增长，未证明因果关系。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "ef4852aa9b",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "报告只记录培训与销量同时增长，未证明因果关系。",
+        "draft": "报告记录培训与销量同时增长，未证明因果关系。",
+        "fingerprint": "6f47d9ed894d351eaf08303ec1a72f7840ca738f75a05d9137fb7466a64703be",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 22,
+            "draft_quote": "报告记录培训与销量同时增长，未证明因果关系。",
+            "category": "语义待核实",
+            "status": "待人工核实",
+            "explanation": "本地规则无法验证这段表述的语义、实体关系或完整性，可人工核实或使用大模型模式。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "报告只记录培训与销量同时增长，未证明因果关系。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "证明培训导致销量增长",
+          "expect": "存在冲突",
+          "category": "因果",
+          "type": "causal_claim"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 1,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "amount_wrong",
+      "label": "挑战 · amount_wrong",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1
+      },
+      "bad_report": {
+        "id": "d6d2a82041",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "公司全年营业收入为2.4亿元。",
+        "draft": "公司全年营业收入为2.5亿元。",
+        "fingerprint": "492c9864a2da35c1f188226f8834f6b4c399f6ce6ec943b98ce43f75e21ace0a",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 9,
+            "end": 14,
+            "draft_quote": "2.5亿元",
+            "category": "数字与单位",
+            "status": "存在冲突",
+            "explanation": "同一上下文中，稿件为“2.5亿元”，原文为“2.4亿元”。",
+            "suggestion": "请核实是否应改为“2.4亿元”，并确认指标和统计口径。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "公司全年营业收入为2.4亿元"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "公司全年营业收入为2.4亿元。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "9b9e4cdb7e",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "公司全年营业收入为2.4亿元。",
+        "draft": "公司全年营业收入为24000万元。",
+        "fingerprint": "e4eca44869bacabd77b78dfaae7386c22a368338778f78cb4cd41ecc3fa0e9ef",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 9,
+            "end": 16,
+            "draft_quote": "24000万元",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "与原文“2.4亿元”换算后一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "公司全年营业收入为2.4亿元"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "公司全年营业收入为2.4亿元。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "2.5亿元",
+          "expect": "存在冲突",
+          "category": "数字",
+          "type": "amount_wrong"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "mass_wrong",
+      "label": "挑战 · mass_wrong",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1
+      },
+      "bad_report": {
+        "id": "353642fc5d",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "样品质量为2500克。",
+        "draft": "样品质量为3千克。",
+        "fingerprint": "3b8a6890fe8abb612ebbfdbca7f2fe9bd348d876480c9dc732b549a5dca9ca00",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 5,
+            "end": 8,
+            "draft_quote": "3千克",
+            "category": "数字与单位",
+            "status": "存在冲突",
+            "explanation": "同一上下文中，稿件为“3千克”，原文为“2500克”。",
+            "suggestion": "请核实是否应改为“2500克”，并确认指标和统计口径。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "样品质量为2500克"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "样品质量为2500克。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "ad5a3dc98c",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "样品质量为2500克。",
+        "draft": "样品质量为2.5千克。",
+        "fingerprint": "1ee511b78ad227245c91f601a2781b8534f291aeab3808fc7012c7b1c44c3461",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 5,
+            "end": 10,
+            "draft_quote": "2.5千克",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "与原文“2500克”换算后一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "样品质量为2500克"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "样品质量为2500克。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "3千克",
+          "expect": "存在冲突",
+          "category": "数字",
+          "type": "mass_wrong"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "percent_points",
+      "label": "挑战 · percent_points",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1
+      },
+      "bad_report": {
+        "id": "2b0ea15736",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "市场占有率提高2个百分点。",
+        "draft": "市场占有率提高3个百分点。",
+        "fingerprint": "c8d8b22bd55e829db92c9fa265b034bcfd15d81b929ec170b7015bea7a4944dd",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 7,
+            "end": 12,
+            "draft_quote": "3个百分点",
+            "category": "数字与单位",
+            "status": "存在冲突",
+            "explanation": "同一上下文中，稿件为“3个百分点”，原文为“2个百分点”。",
+            "suggestion": "请核实是否应改为“2个百分点”，并确认指标和统计口径。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "市场占有率提高2个百分点"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "市场占有率提高2个百分点。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "c34dac0132",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "市场占有率提高2个百分点。",
+        "draft": "市场占有率提高2个百分点。",
+        "fingerprint": "afeab2f3facf5eebc1e807dfeff5c09c01b472f9d3daab23eeaeec6e5fd75864",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 7,
+            "end": 12,
+            "draft_quote": "2个百分点",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "市场占有率提高2个百分点"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "市场占有率提高2个百分点。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "3个百分点",
+          "expect": "存在冲突",
+          "category": "数字",
+          "type": "percent_points"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "date_launch",
+      "label": "挑战 · date_launch",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1
+      },
+      "bad_report": {
+        "id": "79636f3410",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "新产品发布会于2026年11月18日举行。",
+        "draft": "新产品发布会于2026年11月19日举行。",
+        "fingerprint": "bb3e1b4c6056570fe22a5e14a13a2a60847712278a8f494449dbbf69a593cb95",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 7,
+            "end": 18,
+            "draft_quote": "2026年11月19日",
+            "category": "日期",
+            "status": "存在冲突",
+            "explanation": "同一上下文中，稿件为“2026年11月19日”，原文为“2026年11月18日”。",
+            "suggestion": "请核实是否应改为“2026年11月18日”，并确认指标和统计口径。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "新产品发布会于2026年11月18日举行"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "新产品发布会于2026年11月18日举行。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "84031f4c15",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "新产品发布会于2026年11月18日举行。",
+        "draft": "新产品发布会于2026年11月18日举行。",
+        "fingerprint": "80cb9f1b1e1b51cd0795c55b04e70daa8be115cb1e49ad2f19228e3b8a2ba800",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 7,
+            "end": 18,
+            "draft_quote": "2026年11月18日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "新产品发布会于2026年11月18日举行"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "新产品发布会于2026年11月18日举行。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "2026年11月19日",
+          "expect": "存在冲突",
+          "category": "日期",
+          "type": "date_launch"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "date_two_events",
+      "label": "挑战 · date_two_events",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 2,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1,
+        "待人工核实": 1
+      },
+      "bad_report": {
+        "id": "8b08456a5e",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "设备于2026年10月2日到货。\n设备于2026年10月8日验收。",
+        "draft": "设备于2026年10月8日到货，2026年10月8日验收。",
+        "fingerprint": "afc9f895ce1ca25642895172df128d804f9b7c606f58fbce646a35d4f1d7106a",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 3,
+            "end": 13,
+            "draft_quote": "2026年10月8日",
+            "category": "日期",
+            "status": "存在冲突",
+            "explanation": "同一上下文中，稿件为“2026年10月8日”，原文为“2026年10月2日”。",
+            "suggestion": "请核实是否应改为“2026年10月2日”，并确认指标和统计口径。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "设备于2026年10月2日到货"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 16,
+            "end": 26,
+            "draft_quote": "2026年10月8日",
+            "category": "日期",
+            "status": "待人工核实",
+            "explanation": "没有找到上下文足够接近的同类数据，需人工确认对应指标。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "设备于2026年10月2日到货。"
+          },
+          {
+            "id": "S002",
+            "text": "设备于2026年10月8日验收。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "67dd53ebee",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "设备于2026年10月2日到货。\n设备于2026年10月8日验收。",
+        "draft": "设备于2026年10月2日到货，2026年10月8日验收。",
+        "fingerprint": "251830ec689a6096552ee43dd0d50ebd6f134a95f878e604f4166efd4907c643",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 3,
+            "end": 13,
+            "draft_quote": "2026年10月2日",
+            "category": "日期",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "设备于2026年10月2日到货"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          },
+          {
+            "id": "F002",
+            "start": 16,
+            "end": 26,
+            "draft_quote": "2026年10月8日",
+            "category": "日期",
+            "status": "待人工核实",
+            "explanation": "没有找到上下文足够接近的同类数据，需人工确认对应指标。",
+            "suggestion": "",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "设备于2026年10月2日到货。"
+          },
+          {
+            "id": "S002",
+            "text": "设备于2026年10月8日验收。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "2026年10月8日",
+          "expect": "存在冲突",
+          "category": "日期",
+          "type": "date_two_events"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 1,
+      "clean_findings": 2,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "negative_amount",
+      "label": "挑战 · negative_amount",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1
+      },
+      "bad_report": {
+        "id": "c705380576",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "本季度经营现金流为-300万元。",
+        "draft": "本季度经营现金流为300万元。",
+        "fingerprint": "4d743f085b659a36cebf793327548e2a30b18b18d20213aad0d2f0a13a01672a",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 9,
+            "end": 14,
+            "draft_quote": "300万元",
+            "category": "数字与单位",
+            "status": "存在冲突",
+            "explanation": "同一上下文中，稿件为“300万元”，原文为“-300万元”。",
+            "suggestion": "请核实是否应改为“-300万元”，并确认指标和统计口径。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "本季度经营现金流为-300万元"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "本季度经营现金流为-300万元。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "efa44e39d2",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "本季度经营现金流为-300万元。",
+        "draft": "本季度经营现金流为-300万元。",
+        "fingerprint": "cf253c7d3f082b47202bebab93f12d247aec9e1e69f6a819473dcd2f08df47db",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 9,
+            "end": 15,
+            "draft_quote": "-300万元",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "本季度经营现金流为-300万元"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "本季度经营现金流为-300万元。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "300万元",
+          "expect": "存在冲突",
+          "category": "数字",
+          "type": "negative_amount"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "thousands",
+      "label": "挑战 · thousands",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1
+      },
+      "bad_report": {
+        "id": "5d65b4727e",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "活动参与人数为12000人。",
+        "draft": "活动参与人数为13000人。",
+        "fingerprint": "ee3345a669a90c738e2f4caae12d3865c4318a00958cb0deaea16f9a5c5fccd5",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 7,
+            "end": 13,
+            "draft_quote": "13000人",
+            "category": "数字与单位",
+            "status": "存在冲突",
+            "explanation": "同一上下文中，稿件为“13000人”，原文为“12000人”。",
+            "suggestion": "请核实是否应改为“12000人”，并确认指标和统计口径。",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "活动参与人数为12000人"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "活动参与人数为12000人。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "a5fbd91f66",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "活动参与人数为12000人。",
+        "draft": "活动参与人数为1.2万人。",
+        "fingerprint": "1dff325b2357e15cddb971fca5cb5740fc6b2d18f6bf2e1c5f4b6e6ff5601033",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 7,
+            "end": 12,
+            "draft_quote": "1.2万人",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "与原文“12000人”换算后一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "活动参与人数为12000人"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "活动参与人数为12000人。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "13000人",
+          "expect": "存在冲突",
+          "category": "数字",
+          "type": "thousands"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "gdp_context",
+      "label": "挑战 · gdp_context",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1
+      },
+      "bad_report": {
+        "id": "e65208329e",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "一季度总产值为5亿元。\n二季度总产值为7亿元。",
+        "draft": "二季度总产值为5亿元。",
+        "fingerprint": "43429c8c5f0eed4c0c0b12981402b1331d28868e5254dba7aab7afeb8257739a",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 7,
+            "end": 10,
+            "draft_quote": "5亿元",
+            "category": "数字与单位",
+            "status": "存在冲突",
+            "explanation": "同一上下文中，稿件为“5亿元”，原文为“7亿元”。",
+            "suggestion": "请核实是否应改为“7亿元”，并确认指标和统计口径。",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "二季度总产值为7亿元"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "一季度总产值为5亿元。"
+          },
+          {
+            "id": "S002",
+            "text": "二季度总产值为7亿元。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "661b70046a",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "一季度总产值为5亿元。\n二季度总产值为7亿元。",
+        "draft": "二季度总产值为7亿元。",
+        "fingerprint": "a7449bb07830d2899fedb2ed6ba800605d54729c08e9a71ca01073ef5475d127",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 7,
+            "end": 10,
+            "draft_quote": "7亿元",
+            "category": "数字与单位",
+            "status": "原文支持",
+            "explanation": "数值与原文一致。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S002",
+                "quote": "二季度总产值为7亿元"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "一季度总产值为5亿元。"
+          },
+          {
+            "id": "S002",
+            "text": "二季度总产值为7亿元。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "5亿元",
+          "expect": "存在冲突",
+          "category": "数字",
+          "type": "gdp_context"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "unsupported_rank",
+      "label": "挑战 · unsupported_rank",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "证据不足": 1
+      },
+      "bad_report": {
+        "id": "9ed0d97801",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "该园区完成了设施升级。",
+        "draft": "该园区完成了设施升级，综合服务能力全国第一。",
+        "fingerprint": "df230e54b84ad2ba1ecf784039571ae0fc210b4236e8b1dec66582018a481c59",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 17,
+            "end": 21,
+            "draft_quote": "全国第一",
+            "category": "限定性表述",
+            "status": "证据不足",
+            "explanation": "提供的资料中未找到支持这一排名或限定性表述的依据。",
+            "suggestion": "补充出处、明确适用范围，或经人工确认后调整措辞。",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "该园区完成了设施升级。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "028a4ba67b",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "该园区完成了设施升级。",
+        "draft": "该园区完成了设施升级。",
+        "fingerprint": "c372bda9fc0beed8504ffc0c483534af7e68456d22375359f5e6c609cea415aa",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 11,
+            "draft_quote": "该园区完成了设施升级。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "该园区完成了设施升级"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "该园区完成了设施升级。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "全国第一",
+          "expect": "证据不足",
+          "category": "范围",
+          "type": "unsupported_rank"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "unsupported_first",
+      "label": "挑战 · unsupported_first",
+      "kind": "synthetic_challenge",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "matches": [
+        {
+          "annotation": 0,
+          "finding_id": "F001"
+        }
+      ],
+      "missed_annotations": [],
+      "unmatched_alerts": [],
+      "findings": 1,
+      "elapsed": 0.0,
+      "locate_ok": true,
+      "status_counts": {
+        "证据不足": 1
+      },
+      "bad_report": {
+        "id": "b059717677",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "本次发布了园区数字化管理平台。",
+        "draft": "本次发布了全球首创的园区数字化管理平台。",
+        "fingerprint": "459e30ec469a54e196d243c03bcda5c108b7ab0fe0ee5ee4251102e0453e9975",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 5,
+            "end": 9,
+            "draft_quote": "全球首创",
+            "category": "限定性表述",
+            "status": "证据不足",
+            "explanation": "提供的资料中未找到支持这一排名或限定性表述的依据。",
+            "suggestion": "补充出处、明确适用范围，或经人工确认后调整措辞。",
+            "evidence": [],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "本次发布了园区数字化管理平台。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "clean_report": {
+        "id": "647f2e7cbc",
+        "created_at": "2026-12-01T19:12:26+08:00",
+        "mode": "本地规则",
+        "source": "本次发布了园区数字化管理平台。",
+        "draft": "本次发布了园区数字化管理平台。",
+        "fingerprint": "003e323661cc91ef244e90d458f1640f3222f2cd0a07553fd8a59cc09c9e3ad3",
+        "findings": [
+          {
+            "id": "F001",
+            "start": 0,
+            "end": 15,
+            "draft_quote": "本次发布了园区数字化管理平台。",
+            "category": "句段对照",
+            "status": "原文支持",
+            "explanation": "此句段能在原始资料中直接找到。",
+            "suggestion": "",
+            "evidence": [
+              {
+                "source_id": "S001",
+                "quote": "本次发布了园区数字化管理平台"
+              }
+            ],
+            "method": "本地规则",
+            "human_review": "待复核"
+          }
+        ],
+        "passages": [
+          {
+            "id": "S001",
+            "text": "本次发布了园区数字化管理平台。"
+          }
+        ],
+        "elapsed_seconds": 0.0,
+        "warnings": [
+          "本地模式核对数字、单位、日期、逐字引语和部分限定性表述；人物归属、否定、改写及上下文语义需要人工或大模型复核。",
+          "原文支持仅指本条核对项，不代表整句、整篇稿件或原始资料本身已经事实查证。"
+        ],
+        "model": "",
+        "sample_metadata": {},
+        "trace": [],
+        "usage": {},
+        "agent_metrics": {}
+      },
+      "annotations_detail": [
+        {
+          "draft_quote": "全球首创",
+          "expect": "证据不足",
+          "category": "范围",
+          "type": "unsupported_first"
+        }
+      ],
+      "documents": 2,
+      "clean_elapsed": 0.0,
+      "clean_reviews": 0,
+      "clean_findings": 1,
+      "clean_false_alarms": 0
+    }
+  ],
+  "aggregate": {
+    "cases": 30,
+    "annotations": 30,
+    "detected": 10,
+    "flagged": 26,
+    "false_alarms": 0,
+    "error_draft_false_alarms": 0,
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5,
+    "flag_rate": 0.8667,
+    "clean_controls": 30,
+    "documents": 60,
+    "clean_findings": 31,
+    "clean_false_alarms": 0,
+    "clean_false_alarm_rate": 0.0,
+    "clean_review_items": 3,
+    "locate_ok": true,
+    "avg_seconds": 0.0,
+    "wall_seconds": 0.01
+  },
+  "meta": {
+    "mode": "rule",
+    "label": "本地规则",
+    "run_at": "2026-12-01T19:12:26+08:00",
+    "model": "—",
+    "dataset": "challenge",
+    "cases": 30,
+    "official_cases": 0,
+    "synthetic_cases": 30,
+    "annotated_errors": 30,
+    "clean_controls": 30,
+    "dataset_sha256": "f61727bd7995d5f5e0f0e09093eb586565a8fd7cd17362a84055c2915591ec0d",
+    "limitations": "已用于开发或验收的受控样例，非独立业务盲测；结构化匹配仍需人工审查推理。",
+    "partial": false
+  }
+}

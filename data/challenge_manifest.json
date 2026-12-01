@@ -1,0 +1,9 @@
+{
+  "version": "challenge-v1",
+  "cases": 30,
+  "annotated_errors": 30,
+  "clean_controls": 30,
+  "sha256": "f61727bd7995d5f5e0f0e09093eb586565a8fd7cd17362a84055c2915591ec0d",
+  "provenance": "项目构造的30组场景，每组含问题稿和一致稿；不是自然新闻语料。",
+  "limitations": "用于回归与挑战测试；已看过标注，不能宣称独立盲测或真实业务准确率。"
+}

@@ -100,7 +100,10 @@ class LLMClient:
         data = self._post(body)
         elapsed = time.perf_counter() - started
         self.calls += 1
-        choice = (data.get("choices") or [{}])[0]
+        choices = data.get("choices")
+        if not isinstance(choices, list) or not choices:
+            raise CheckError("模型服务未返回 choices 数组，请检查兼容接口设置。")
+        choice = choices[0]
         if not isinstance(choice, dict) or not isinstance(choice.get("message"), dict):
             raise CheckError("模型服务返回的响应结构不正确，请检查兼容接口设置。")
         if choice.get("finish_reason") == "length":
@@ -109,8 +112,13 @@ class LLMClient:
         if not isinstance(text, str) or not text.strip():
             raise CheckError("模型未返回文本结果，请检查模型设置。")
         usage = data.get("usage") or {}
-        prompt_tokens = int(usage.get("prompt_tokens") or 0)
-        completion_tokens = int(usage.get("completion_tokens") or 0)
+        if not isinstance(usage, dict):
+            raise CheckError("模型服务的 usage 格式不正确。")
+        try:
+            prompt_tokens = max(0, int(usage.get("prompt_tokens") or 0))
+            completion_tokens = max(0, int(usage.get("completion_tokens") or 0))
+        except (TypeError, ValueError):
+            raise CheckError("模型服务的词元用量不是有效数字。") from None
         self.prompt_tokens += prompt_tokens
         self.completion_tokens += completion_tokens
         try:

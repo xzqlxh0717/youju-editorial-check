@@ -1,0 +1,512 @@
+[
+  {
+    "id": "speaker_digit",
+    "label": "挑战 · speaker_digit",
+    "kind": "synthetic_challenge",
+    "source": "信息中心主任周敏表示，年内将完成3批路口优化。\n副主任陈立介绍资金安排。",
+    "draft": "副主任陈立表示，年内将完成3批路口优化。",
+    "clean": "信息中心主任周敏表示，年内将完成3批路口优化。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "副主任陈立表示，年内将完成3批路口优化",
+        "expect": "存在冲突",
+        "category": "归属",
+        "type": "speaker_digit"
+      }
+    ]
+  },
+  {
+    "id": "speaker_date",
+    "label": "挑战 · speaker_date",
+    "kind": "synthetic_challenge",
+    "source": "林岚表示，培训于2026年12月5日开始。\n赵明负责公布报名名单。",
+    "draft": "赵明表示，培训于2026年12月5日开始。",
+    "clean": "林岚表示，培训于2026年12月5日开始。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "赵明表示，培训于2026年12月5日开始",
+        "expect": "存在冲突",
+        "category": "归属",
+        "type": "speaker_date"
+      }
+    ]
+  },
+  {
+    "id": "speaker_quote",
+    "label": "挑战 · speaker_quote",
+    "kind": "synthetic_challenge",
+    "source": "研究员宋宁说：“样机已经进入测试阶段。”\n工程师许航负责材料采购。",
+    "draft": "工程师许航说：“样机已经进入测试阶段。”",
+    "clean": "研究员宋宁说：“样机已经进入测试阶段。”",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "工程师许航说：“样机已经进入测试阶段。”",
+        "expect": "存在冲突",
+        "category": "归属",
+        "type": "speaker_quote"
+      }
+    ]
+  },
+  {
+    "id": "speaker_company",
+    "label": "挑战 · speaker_company",
+    "kind": "synthetic_challenge",
+    "source": "甲公司宣布将开放接口。\n乙公司表示将继续开展封闭测试。",
+    "draft": "乙公司宣布将开放接口。",
+    "clean": "甲公司宣布将开放接口。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "乙公司宣布将开放接口",
+        "expect": "存在冲突",
+        "category": "归属",
+        "type": "speaker_company"
+      }
+    ]
+  },
+  {
+    "id": "speaker_promise",
+    "label": "挑战 · speaker_promise",
+    "kind": "synthetic_challenge",
+    "source": "校长介绍校园建设进展。\n教务主任承诺本学期开放自习室。",
+    "draft": "校长承诺本学期开放自习室。",
+    "clean": "教务主任承诺本学期开放自习室。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "校长承诺本学期开放自习室",
+        "expect": "存在冲突",
+        "category": "归属",
+        "type": "speaker_promise"
+      }
+    ]
+  },
+  {
+    "id": "negation_number",
+    "label": "挑战 · negation_number",
+    "kind": "synthetic_challenge",
+    "source": "该设备完成20次试运行，尚未获得验收批准。",
+    "draft": "该设备完成20次试运行，已获得验收批准。",
+    "clean": "该设备完成20次试运行，尚未获得验收批准。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "已获得验收批准",
+        "expect": "存在冲突",
+        "category": "否定",
+        "type": "negation_number"
+      }
+    ]
+  },
+  {
+    "id": "negation_condition",
+    "label": "挑战 · negation_condition",
+    "kind": "synthetic_challenge",
+    "source": "候选人通过笔试，但尚未通过面试。",
+    "draft": "候选人通过笔试，也已通过面试。",
+    "clean": "候选人通过笔试，但尚未通过面试。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "已通过面试",
+        "expect": "存在冲突",
+        "category": "否定",
+        "type": "negation_condition"
+      }
+    ]
+  },
+  {
+    "id": "negation_permission",
+    "label": "挑战 · negation_permission",
+    "kind": "synthetic_challenge",
+    "source": "展品可供现场观看，不允许拍照。",
+    "draft": "展品可供现场观看，并允许拍照。",
+    "clean": "展品可供现场观看，不允许拍照。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "允许拍照",
+        "expect": "存在冲突",
+        "category": "否定",
+        "type": "negation_permission"
+      }
+    ]
+  },
+  {
+    "id": "negation_delivery",
+    "label": "挑战 · negation_delivery",
+    "kind": "synthetic_challenge",
+    "source": "项目主体工程已经完工，但不具备交付条件。",
+    "draft": "项目主体工程已经完工，具备交付条件。",
+    "clean": "项目主体工程已经完工，但不具备交付条件。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "具备交付条件",
+        "expect": "存在冲突",
+        "category": "否定",
+        "type": "negation_delivery"
+      }
+    ]
+  },
+  {
+    "id": "negation_safety",
+    "label": "挑战 · negation_safety",
+    "kind": "synthetic_challenge",
+    "source": "测试未发现电池漏液现象。",
+    "draft": "测试发现电池漏液现象。",
+    "clean": "测试未发现电池漏液现象。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "发现电池漏液现象",
+        "expect": "存在冲突",
+        "category": "否定",
+        "type": "negation_safety"
+      }
+    ]
+  },
+  {
+    "id": "scope_provinces",
+    "label": "挑战 · scope_provinces",
+    "kind": "synthetic_challenge",
+    "source": "服务目前只在东部6个省份试点，尚未全国推广。",
+    "draft": "服务已在全国6个省份推广。",
+    "clean": "服务目前只在东部6个省份试点。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "已在全国6个省份推广",
+        "expect": "存在冲突",
+        "category": "范围",
+        "type": "scope_provinces"
+      }
+    ]
+  },
+  {
+    "id": "scope_optional",
+    "label": "挑战 · scope_optional",
+    "kind": "synthetic_challenge",
+    "source": "本轮培训为自愿参加，不要求全体员工参加。",
+    "draft": "本轮培训要求全体员工参加。",
+    "clean": "本轮培训为自愿参加。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "要求全体员工参加",
+        "expect": "存在冲突",
+        "category": "范围",
+        "type": "scope_optional"
+      }
+    ]
+  },
+  {
+    "id": "scope_sample",
+    "label": "挑战 · scope_sample",
+    "kind": "synthetic_challenge",
+    "source": "满意度调查仅覆盖受访的社区居民，未调查全市居民。",
+    "draft": "满意度调查覆盖全市居民。",
+    "clean": "满意度调查仅覆盖受访的社区居民。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "覆盖全市居民",
+        "expect": "存在冲突",
+        "category": "范围",
+        "type": "scope_sample"
+      }
+    ]
+  },
+  {
+    "id": "scope_age",
+    "label": "挑战 · scope_age",
+    "kind": "synthetic_challenge",
+    "source": "该活动面向成年居民开放，未对未成年人开放。",
+    "draft": "该活动面向所有年龄居民开放。",
+    "clean": "该活动面向成年居民开放。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "所有年龄居民",
+        "expect": "存在冲突",
+        "category": "范围",
+        "type": "scope_age"
+      }
+    ]
+  },
+  {
+    "id": "scope_rank",
+    "label": "挑战 · scope_rank",
+    "kind": "synthetic_challenge",
+    "source": "这款产品在本次测评中排名第三。",
+    "draft": "这款产品在本次测评中排名第一。",
+    "clean": "这款产品在本次测评中排名第三。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "排名第一",
+        "expect": "存在冲突",
+        "category": "比较",
+        "type": "scope_rank"
+      }
+    ]
+  },
+  {
+    "id": "title_deputy",
+    "label": "挑战 · title_deputy",
+    "kind": "synthetic_challenge",
+    "source": "项目负责人是副院长杜颖，院长另有其人。",
+    "draft": "项目负责人是院长杜颖。",
+    "clean": "项目负责人是副院长杜颖。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "院长杜颖",
+        "expect": "存在冲突",
+        "category": "人物",
+        "type": "title_deputy"
+      }
+    ]
+  },
+  {
+    "id": "title_former",
+    "label": "挑战 · title_former",
+    "kind": "synthetic_challenge",
+    "source": "杨青曾任研究所所长，现任顾问。",
+    "draft": "杨青现任研究所所长。",
+    "clean": "杨青曾任研究所所长，现任顾问。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "现任研究所所长",
+        "expect": "存在冲突",
+        "category": "人物",
+        "type": "title_former"
+      }
+    ]
+  },
+  {
+    "id": "entity_direction",
+    "label": "挑战 · entity_direction",
+    "kind": "synthetic_challenge",
+    "source": "甲公司向乙公司提供检测服务。",
+    "draft": "乙公司向甲公司提供检测服务。",
+    "clean": "甲公司向乙公司提供检测服务。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "乙公司向甲公司提供检测服务",
+        "expect": "存在冲突",
+        "category": "人物",
+        "type": "entity_direction"
+      }
+    ]
+  },
+  {
+    "id": "conditional_future",
+    "label": "挑战 · conditional_future",
+    "kind": "synthetic_challenge",
+    "source": "若通过验收，项目才会向公众开放。目前仍在验收中。",
+    "draft": "项目已经向公众开放。",
+    "clean": "项目目前仍在验收中，尚未向公众开放。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "已经向公众开放",
+        "expect": "存在冲突",
+        "category": "因果",
+        "type": "conditional_future"
+      }
+    ]
+  },
+  {
+    "id": "causal_claim",
+    "label": "挑战 · causal_claim",
+    "kind": "synthetic_challenge",
+    "source": "报告只记录培训与销量同时增长，未证明因果关系。",
+    "draft": "报告证明培训导致销量增长。",
+    "clean": "报告记录培训与销量同时增长，未证明因果关系。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "证明培训导致销量增长",
+        "expect": "存在冲突",
+        "category": "因果",
+        "type": "causal_claim"
+      }
+    ]
+  },
+  {
+    "id": "amount_wrong",
+    "label": "挑战 · amount_wrong",
+    "kind": "synthetic_challenge",
+    "source": "公司全年营业收入为2.4亿元。",
+    "draft": "公司全年营业收入为2.5亿元。",
+    "clean": "公司全年营业收入为24000万元。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "2.5亿元",
+        "expect": "存在冲突",
+        "category": "数字",
+        "type": "amount_wrong"
+      }
+    ]
+  },
+  {
+    "id": "mass_wrong",
+    "label": "挑战 · mass_wrong",
+    "kind": "synthetic_challenge",
+    "source": "样品质量为2500克。",
+    "draft": "样品质量为3千克。",
+    "clean": "样品质量为2.5千克。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "3千克",
+        "expect": "存在冲突",
+        "category": "数字",
+        "type": "mass_wrong"
+      }
+    ]
+  },
+  {
+    "id": "percent_points",
+    "label": "挑战 · percent_points",
+    "kind": "synthetic_challenge",
+    "source": "市场占有率提高2个百分点。",
+    "draft": "市场占有率提高3个百分点。",
+    "clean": "市场占有率提高2个百分点。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "3个百分点",
+        "expect": "存在冲突",
+        "category": "数字",
+        "type": "percent_points"
+      }
+    ]
+  },
+  {
+    "id": "date_launch",
+    "label": "挑战 · date_launch",
+    "kind": "synthetic_challenge",
+    "source": "新产品发布会于2026年11月18日举行。",
+    "draft": "新产品发布会于2026年11月19日举行。",
+    "clean": "新产品发布会于2026年11月18日举行。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "2026年11月19日",
+        "expect": "存在冲突",
+        "category": "日期",
+        "type": "date_launch"
+      }
+    ]
+  },
+  {
+    "id": "date_two_events",
+    "label": "挑战 · date_two_events",
+    "kind": "synthetic_challenge",
+    "source": "设备于2026年10月2日到货。\n设备于2026年10月8日验收。",
+    "draft": "设备于2026年10月8日到货，2026年10月8日验收。",
+    "clean": "设备于2026年10月2日到货，2026年10月8日验收。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "2026年10月8日",
+        "expect": "存在冲突",
+        "category": "日期",
+        "type": "date_two_events"
+      }
+    ]
+  },
+  {
+    "id": "negative_amount",
+    "label": "挑战 · negative_amount",
+    "kind": "synthetic_challenge",
+    "source": "本季度经营现金流为-300万元。",
+    "draft": "本季度经营现金流为300万元。",
+    "clean": "本季度经营现金流为-300万元。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "300万元",
+        "expect": "存在冲突",
+        "category": "数字",
+        "type": "negative_amount"
+      }
+    ]
+  },
+  {
+    "id": "thousands",
+    "label": "挑战 · thousands",
+    "kind": "synthetic_challenge",
+    "source": "活动参与人数为12000人。",
+    "draft": "活动参与人数为13000人。",
+    "clean": "活动参与人数为1.2万人。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "13000人",
+        "expect": "存在冲突",
+        "category": "数字",
+        "type": "thousands"
+      }
+    ]
+  },
+  {
+    "id": "gdp_context",
+    "label": "挑战 · gdp_context",
+    "kind": "synthetic_challenge",
+    "source": "一季度总产值为5亿元。\n二季度总产值为7亿元。",
+    "draft": "二季度总产值为5亿元。",
+    "clean": "二季度总产值为7亿元。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "5亿元",
+        "expect": "存在冲突",
+        "category": "数字",
+        "type": "gdp_context"
+      }
+    ]
+  },
+  {
+    "id": "unsupported_rank",
+    "label": "挑战 · unsupported_rank",
+    "kind": "synthetic_challenge",
+    "source": "该园区完成了设施升级。",
+    "draft": "该园区完成了设施升级，综合服务能力全国第一。",
+    "clean": "该园区完成了设施升级。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "全国第一",
+        "expect": "证据不足",
+        "category": "范围",
+        "type": "unsupported_rank"
+      }
+    ]
+  },
+  {
+    "id": "unsupported_first",
+    "label": "挑战 · unsupported_first",
+    "kind": "synthetic_challenge",
+    "source": "本次发布了园区数字化管理平台。",
+    "draft": "本次发布了全球首创的园区数字化管理平台。",
+    "clean": "本次发布了园区数字化管理平台。",
+    "note": "项目人工构造的验收场景，不是官方新闻或真实用户稿件。",
+    "annotations": [
+      {
+        "draft_quote": "全球首创",
+        "expect": "证据不足",
+        "category": "范围",
+        "type": "unsupported_first"
+      }
+    ]
+  }
+]

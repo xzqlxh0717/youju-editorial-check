@@ -15,6 +15,7 @@ import json
 import time
 
 from checker import CONFLICT, REVIEW, SUPPORTED, UNSUPPORTED, Report
+from evalmatching import MIN_IOU, SCORER_VERSION, match_report
 
 DECISIVE = (CONFLICT, UNSUPPORTED)
 
@@ -37,29 +38,8 @@ def _locate_ok(report: Report) -> bool:
 
 
 def score_report(report: Report, annotations: list[dict]) -> dict:
-    spans = []
-    for item in annotations:
-        span = locate(report.draft, item["draft_quote"])
-        if span:
-            spans.append((span, item))
-    detected = 0
-    flagged = 0
-    for span, _ in spans:
-        hits = [f for f in report.findings if _overlaps(f, span)]
-        if any(f.status in DECISIVE for f in hits):
-            detected += 1
-        if any(f.status != SUPPORTED for f in hits):
-            flagged += 1
-    false_alarms = 0
-    for finding in report.findings:
-        if finding.status not in DECISIVE:
-            continue
-        if not any(_overlaps(finding, span) for span, _ in spans):
-            false_alarms += 1
     return {
-        "annotations": len(annotations),
-        "located_annotations": len(spans),
-        "detected": detected, "flagged": flagged, "false_alarms": false_alarms,
+        **match_report(report, annotations),
         "findings": len(report.findings), "elapsed": report.elapsed_seconds,
         "locate_ok": _locate_ok(report),
         "status_counts": _count(report)[0],
@@ -84,13 +64,23 @@ def run_evalset(run, cases: list[dict], verbose: bool = False) -> dict:
         if verbose:
             print(f"  {case['id']}: 检出 {row['detected']}/{row['annotations']} · 误报 {row['false_alarms']}")
         clean_report = run(case["source"], case["clean"]) if case.get("clean") else None
+        row["bad_report"] = report.to_dict()
+        row["clean_report"] = clean_report.to_dict() if clean_report else None
+        row["annotations_detail"] = case["annotations"]
+        row["documents"] = 1 + int(clean_report is not None)
+        row["clean_elapsed"] = clean_report.elapsed_seconds if clean_report else 0
+        row["clean_reviews"] = sum(f.status == REVIEW for f in clean_report.findings) if clean_report else 0
         row["clean_findings"] = len(clean_report.findings) if clean_report else 0
         row["clean_false_alarms"] = (sum(1 for f in clean_report.findings if f.status in DECISIVE)
                                      if clean_report else 0)
         rows.append(row)
     total = _aggregate(rows)
     total["wall_seconds"] = round(time.perf_counter() - started, 2)
-    return {"rows": rows, "aggregate": total}
+    return {"scorer_version": SCORER_VERSION, "matching": {
+        "one_to_one": True, "status_and_category_required": True,
+        "minimum_span_iou": MIN_IOU, "conflict_requires_verbatim_evidence": True,
+        "note": "结构化匹配不证明推理正确，判断理由仍需人工复核；不是业务准确率。"},
+        "rows": rows, "aggregate": total}
 
 
 def _aggregate(rows: list[dict]) -> dict:
@@ -100,19 +90,25 @@ def _aggregate(rows: list[dict]) -> dict:
     false_alarms = sum(r["false_alarms"] for r in rows)
     clean_findings = sum(r["clean_findings"] for r in rows)
     clean_fa = sum(r["clean_false_alarms"] for r in rows)
-    precision = detected / (detected + false_alarms) if detected + false_alarms else 0.0
+    # A false alarm on a clean document is still a false positive.
+    all_false_alarms = false_alarms + clean_fa
+    precision = detected / (detected + all_false_alarms) if detected + all_false_alarms else 0.0
     recall = detected / annotations if annotations else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     return {
         "cases": len(rows), "annotations": annotations, "detected": detected,
-        "flagged": flagged, "false_alarms": false_alarms,
+        "flagged": flagged, "false_alarms": all_false_alarms,
+        "error_draft_false_alarms": false_alarms,
         "precision": round(precision, 4), "recall": round(recall, 4), "f1": round(f1, 4),
         "flag_rate": round(flagged / annotations, 4) if annotations else 0.0,
-        "clean_controls": len(rows), "clean_findings": clean_findings,
+        "clean_controls": sum(bool(r.get("clean_report", r.get("clean_findings"))) for r in rows),
+        "documents": sum(r.get("documents", 2) for r in rows), "clean_findings": clean_findings,
         "clean_false_alarms": clean_fa,
-        "clean_false_alarm_rate": round(clean_fa / len(rows), 4) if rows else 0.0,
+        "clean_false_alarm_rate": round(sum(r["clean_false_alarms"] > 0 for r in rows) / len(rows), 4) if rows else 0.0,
+        "clean_review_items": sum(r.get("clean_reviews", 0) for r in rows),
         "locate_ok": all(r["locate_ok"] for r in rows),
-        "avg_seconds": round(sum(r["elapsed"] for r in rows) / len(rows), 2) if rows else 0.0,
+        "avg_seconds": round(sum(r["elapsed"] + r.get("clean_elapsed", 0) for r in rows)
+                             / max(1, sum(r.get("documents", 2) for r in rows)), 3),
     }
 
 
@@ -131,6 +127,8 @@ def by_kind(rows: list[dict]) -> list[dict]:
 def to_markdown(result: dict, title: str) -> str:
     agg = result["aggregate"]
     lines = [f"# {title}", "",
+             f"计分器 {result.get('scorer_version', SCORER_VERSION)}：状态、类别、定位及证据校验后，一对一匹配；"
+             "一致稿误报也计入精确率分母。结构化匹配不等于真实业务准确率。", "",
              f"用例 {agg['cases']} 个，预标注错误 {agg['annotations']} 处，"
              f"一致稿负样本 {agg['clean_controls']} 个。", "",
              "| 指标 | 数值 |", "|---|---|",
@@ -138,7 +136,7 @@ def to_markdown(result: dict, title: str) -> str:
              f"| 精确率 | {agg['precision']:.1%} |",
              f"| 召回率 | {agg['recall']:.1%} |",
              f"| F1 | {agg['f1']:.1%} |",
-             f"| 误报数（扣除预标注项后的告警） | {agg['false_alarms']} |",
+             f"| 全部误报（含一致稿） | {agg['false_alarms']} |",
              f"| 一致稿误报 | {agg['clean_false_alarms']} 项 / {agg['clean_controls']} 个负样本 |",
              f"| 引用定位逐字自洽 | {'全部通过' if agg['locate_ok'] else '存在偏差'} |",
              f"| 单篇平均耗时 | {agg['avg_seconds']:.2f} 秒 |", "",

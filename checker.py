@@ -210,7 +210,7 @@ def clause_at(text: str, start: int, end: int) -> str:
         right += 1
     # A leading standalone date ("2026年11月20日，…") needs the next
     # clause to identify its event; the date alone contains no lexical anchor.
-    if len(normalized(text[left:right])) < 3:
+    if not normalized(text[left:right]):
         if right < len(text) and text[right] in "，,；;":
             right += 1
             while right < len(text) and text[right] not in boundaries:

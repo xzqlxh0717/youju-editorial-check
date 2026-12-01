@@ -1,5 +1,6 @@
 """Run with: python -m streamlit run app.py"""
 from collections import Counter
+import json
 from html import escape
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ from agent import check_hybrid, run_agent
 from checker import (CONFLICT, MAX_DRAFT, MAX_SOURCE, REVIEW, SUPPORTED, UNSUPPORTED,
                      CheckError, check_local, check_model, fingerprint)
 from demo import load_demo
+from evalmatching import SCORER_VERSION
 from exporters import export_csv, export_html, export_json, highlighted_draft
 from files import read_document
 from llm import LLMClient
@@ -18,7 +20,7 @@ from real_samples import SAMPLE_CASES, sample_metadata
 ROOT = Path(__file__).resolve().parent
 MODE_RULE, MODE_HYBRID, MODE_AGENT = "本地规则", "智能体 · 混合", "智能体 · 纯模型"
 MODE_NOTES = {
-    MODE_RULE: "无需 API Key，资料在本机处理。数字、单位、日期与逐字引语按确定性规则核对，语义项一律提示人工。",
+    MODE_RULE: "无需 API Key，数字、单位、日期与逐字引语按规则核对。人物归属、否定等语义问题可能漏检，需人工复核。",
     MODE_HYBRID: "确定性引擎判硬事实，智能体判语义；每条智能体结论都要通过原文逐字复核，否则降级。推荐用于发布前定稿。",
     MODE_AGENT: "全部核对项由智能体完成：先抽断言，再限定证据判定。可看到每条结论的引文校验结果。",
 }
@@ -130,12 +132,49 @@ with hero:
 with status_col:
     st.markdown(f'<div style="padding-top:42px"><span class="pill">{escape(selected_mode)}</span></div>', unsafe_allow_html=True)
 
-workspace, guide = st.tabs(["核对工作台", "使用与核对说明"])
+workspace, guide, validation = st.tabs(["核对工作台", "使用与核对说明", "验证与边界"])
+with validation:
+    st.subheader("可复现的验证记录")
+    st.write("同一份 7 组、13 处人为注错的问题稿，加上 7 个一致稿负样本，用同一套计分规则跑四种模式。"
+             "结构化匹配不等于真实编辑工作的准确率。")
+    rows = []
+    for filename, label in [("eval_rule.json", "本地规则"), ("eval_direct.json", "单次模型"),
+                            ("eval_agent.json", "智能体 · 纯模型"), ("eval_hybrid.json", "智能体 · 混合")]:
+        path = ROOT / "data" / filename
+        if not path.exists():
+            continue
+        result = json.loads(path.read_text(encoding="utf-8"))
+        if result.get("scorer_version") != SCORER_VERSION:
+            continue
+        agg = result["aggregate"]
+        rows.append({"模式": label,
+                     "检出": f"{agg['detected']} / {agg['annotations']}",
+                     "精确率": f"{agg['precision']:.1%}",
+                     "召回率": f"{agg['recall']:.1%}",
+                     "F1": f"{agg['f1']:.1%}",
+                     "误报": agg["false_alarms"],
+                     "一致稿误报": f"{agg['clean_false_alarms']} / {agg['clean_controls']}",
+                     "平均耗时": f"{agg['avg_seconds']:.1f} 秒"})
+    if rows:
+        st.dataframe(rows, hide_index=True, width="stretch")
+        st.caption(f"数据集 7 组 / 13 处标注 / 7 个一致稿负样本；计分器 {SCORER_VERSION} 按状态、类别、"
+                   "定位与引文校验做一对一匹配，一致稿误报计入精确率分母。")
+        with st.expander("查看原始记录"):
+            for filename, label in [("eval_rule.json", "本地规则"), ("eval_direct.json", "单次模型"),
+                                    ("eval_agent.json", "智能体 · 纯模型"), ("eval_hybrid.json", "智能体 · 混合")]:
+                path = ROOT / "data" / filename
+                if path.exists():
+                    st.download_button(f"下载{label}完整记录", path.read_bytes(), filename,
+                                       "application/json", key=f"eval_{filename}")
+    st.markdown("**这三件事同一次运行里没有做**")
+    st.write("评测集只有 7 组，规模小；问题稿是人为注错，不等同于真实稿件中的错误分布；"
+             "混合模式仍有 1 处漏检和 4 项误报，误报来自规则与智能体各报一次同一处问题。"
+             "真实编辑试用与独立盲测尚未开展。")
 with guide:
     st.subheader("一次核对，四个步骤")
     st.markdown("1. 准备你有权使用的原始资料，以及需要发布的稿件。\n2. 选择核对方式：本地规则、智能体·混合或智能体·纯模型，点击开始核对。\n3. 逐项查看证据，将结论标记为已确认、已修订或误报。\n4. 导出 HTML 报告、CSV 清单或 JSON 数据。")
     st.markdown("**三种核对方式的分工**")
-    st.markdown("- **本地规则**：数字、日期、单位换算和逐字引语由确定性代码判定，不产生模型调用费，也不会出现模型幻觉。语义类问题统一提示人工。\n- **智能体 · 混合（推荐）**：硬事实交给确定性引擎，语义项（人物归属、否定、范围、名次、因果）交给智能体。两者重叠时以确定性引擎为准。\n- **智能体 · 纯模型**：全部核对项由智能体完成，便于观察模型单独工作时的表现与成本。")
+    st.markdown("- **本地规则**：核对数字、日期、单位与逐字引语，不产生模型调用费；仍可能匹配错误或遗漏语义问题。\n- **智能体 · 混合（推荐）**：数字与日期由规则判断，人物归属、否定、范围等由智能体判断。语义项与数字位置重叠时独立保留。\n- **智能体 · 纯模型**：全部核对项由智能体完成，便于比较表现与成本。")
     st.markdown("**如何理解结果**")
     st.markdown("- **存在冲突**：在对应上下文中发现不一致，需要人工确认。\n- **证据不足**：提供的资料未支持相关表述，不等于该表述虚假。\n- **待人工核实**：匹配有歧义、引文无效，或超出当前核对能力。\n- **原文支持**：本条核对项有资料依据；原始资料本身的真实性仍由人工确认。")
     st.markdown("**本版范围**")
@@ -231,6 +270,8 @@ with workspace:
     if report and not stale:
         st.divider()
         st.subheader("核对结果")
+        if report.mode == MODE_RULE:
+            st.info("当前为本地规则核对：即使没有冲突，也不能排除发言人、否定、范围或因果关系错误。")
         counts = Counter(f.status for f in report.findings)
         for col, label, value in zip(st.columns(4), ["核对项", "存在冲突", "证据不足", "待人工核实"],
                                     [len(report.findings), counts[CONFLICT], counts[UNSUPPORTED], counts[REVIEW]]):
@@ -238,8 +279,8 @@ with workspace:
         st.caption(f"原文支持 {counts[SUPPORTED]} 项 · {report.mode} · 用时 {report.elapsed_seconds:.2f} 秒 · 北京时间 {report.created_at[:19].replace('T', ' ')}" + (f" · 模型 {report.model}" if report.model else ""))
         demo_meta = st.session_state.get("demo_meta")
         if demo_meta and demo_meta.get("recorded_at") == report.created_at:
-            st.info(f"示例报告：{report.created_at[:19].replace('T', ' ')} 用 {demo_meta.get('model', '')} 的真实运行记录，"
-                    "载入时未发起模型调用。要看现场运行，请改用「载入问题稿样例」并在左侧填入自己的模型服务。")
+            st.info(f"示例运行记录：{report.created_at[:19].replace('T', ' ')} 用 {demo_meta.get('model', '')} 实际跑出的结果。"
+                    "词元用量、耗时与引文校验都是那一次的真实读数；载入时没有模型调用。要现场运行，请在左侧填入自己的模型服务。")
         if report.trace:
             metrics = report.agent_metrics or {}
             usage = report.usage or {}
@@ -248,14 +289,16 @@ with workspace:
                                "通过": step.ok, "耗时": f"{step.elapsed:.2f}s"} for step in report.trace],
                              hide_index=True, width="stretch")
                 cols = st.columns(4)
-                cols[0].metric("引文校验通过率", f"{metrics.get('citation_validity', 0):.0%}")
+                cols[0].metric("判定校验通过率", f"{metrics.get('verdict_acceptance', metrics.get('citation_validity', 0)):.0%}")
                 cols[1].metric("自修复成功", metrics.get("repair_fixed", 0))
                 cols[2].metric("降级为人工", metrics.get("downgraded", 0))
                 cols[3].metric("模型调用", usage.get("calls", 0))
                 if usage:
                     st.caption(f"输入 {usage.get('prompt_tokens', 0):,} 词元 · 输出 {usage.get('completion_tokens', 0):,} 词元 · "
                                f"按服务商单价即可折算本篇核对成本。")
-                st.caption("规划 → 检索 → 限定证据判定 → 逐字校验 → 自修复 → 降级：任何一步没通过逐字校验的结论都不会显示为冲突或支持。")
+                st.caption("通过率表示抽取断言中通过判定结构及所需引文校验的占比，不是准确率。引文存在不能证明推理正确。")
+                if metrics.get("unrepresented_sentences"):
+                    st.warning(f"有 {metrics['unrepresented_sentences']} 个句段未抽取断言，请人工回查。")
         for finding in report.findings:
             finding.human_review = st.session_state.get(f"review_{report.id}_{finding.id}", finding.human_review)
         filter_mode = st.radio("显示范围", ["需关注", "全部核对项", "原文支持"], horizontal=True, key=f"filter_{report.id}")

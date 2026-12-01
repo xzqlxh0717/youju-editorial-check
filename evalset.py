@@ -130,7 +130,8 @@ def eval_cases() -> list[dict]:
             expect = "证据不足" if "无依据" in item["type"] or "排名" in item["type"] else "存在冲突"
             annotations.append({
                 "draft_quote": item["draft_quote"], "expect": expect,
-                "category": item["type"], "type": item["type"], "correct": item["correct"],
+                "category": "范围" if expect == "证据不足" else item["type"],
+                "type": item["type"], "correct": item["correct"],
             })
         cases.append({"id": case_id, "label": case["label"], "kind": "official",
                       "source": case["source"], "draft": case["draft"], "clean": case["clean"],

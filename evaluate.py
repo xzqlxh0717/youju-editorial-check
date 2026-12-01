@@ -19,6 +19,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from agent import check_hybrid, run_agent
+from baseline import check_direct
+from challenge_set import challenge_cases, manifest
 from checker import CheckError, check_local
 from evalkit import dump, run_evalset, to_markdown
 from evalset import describe, eval_cases
@@ -28,7 +30,9 @@ ROOT = Path(__file__).resolve().parent
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="在有据审校评测集上测量检出质量")
-    parser.add_argument("--mode", choices=["rule", "agent", "hybrid"], default="rule")
+    parser.add_argument("--mode", choices=["rule", "direct", "agent", "hybrid"], default="rule")
+    parser.add_argument("--dataset", choices=["regression", "challenge"], default="regression")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--base-url", default=os.environ.get("YOUJU_API_BASE_URL", ""))
     parser.add_argument("--api-key", default=os.environ.get("YOUJU_API_KEY", ""))
     parser.add_argument("--model", default=os.environ.get("YOUJU_MODEL", ""))
@@ -37,10 +41,21 @@ def main() -> int:
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
 
-    cases = eval_cases()
+    cases = eval_cases() if args.dataset == "regression" else challenge_cases()
+    if args.limit < 0:
+        parser.error("--limit 不能为负数")
     if args.limit:
         cases = cases[:args.limit]
-    meta = describe()
+    import hashlib
+    import json
+    meta = {"dataset": args.dataset, "cases": len(cases),
+            "official_cases": sum(c["kind"] == "official" for c in cases),
+            "synthetic_cases": sum(c["kind"] != "official" for c in cases),
+            "annotated_errors": sum(len(c["annotations"]) for c in cases),
+            "clean_controls": sum(bool(c.get("clean")) for c in cases),
+            "dataset_sha256": hashlib.sha256(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+            "limitations": "已用于开发或验收的受控样例，非独立业务盲测；结构化匹配仍需人工审查推理。",
+            "partial": bool(args.limit)}
 
     if args.mode == "rule":
         run = check_local
@@ -53,9 +68,9 @@ def main() -> int:
         except CheckError as exc:
             print(f"无法初始化模型客户端：{exc}", file=sys.stderr)
             return 2
-        run = (lambda source, draft: run_agent(source, draft, client)) if args.mode == "agent" \
-            else (lambda source, draft: check_hybrid(source, draft, client))
-        label = "智能体 · 纯模型" if args.mode == "agent" else "智能体 · 混合"
+        runner = {"direct": check_direct, "agent": run_agent, "hybrid": check_hybrid}[args.mode]
+        run = lambda source, draft: runner(source, draft, client)
+        label = {"direct": "单次模型基线", "agent": "智能体 · 纯模型", "hybrid": "智能体 · 混合"}[args.mode]
 
     if not args.quiet:
         print(f"评测模式：{label}")
@@ -74,12 +89,14 @@ def main() -> int:
     if args.mode != "rule":
         result["meta"]["usage"] = client.usage()
         result["meta"]["usage_per_document"] = {
-            key: round(value / max(1, len(cases))) if isinstance(value, int) else value
+            key: round(value / max(1, result["aggregate"]["documents"]), 2) if isinstance(value, int) else value
             for key, value in client.usage().items()}
 
     markdown = to_markdown(result, f"有据审校 · 检出质量评测（{label}）")
-    out_json = ROOT / "data" / f"eval_{args.mode}.json"
-    out_md = ROOT / "data" / f"eval_{args.mode}.md"
+    suffix = "" if args.dataset == "regression" else "_challenge"
+    suffix += f"_first{len(cases)}" if args.limit else ""
+    out_json = args.output_dir / f"eval_{args.mode}{suffix}.json"
+    out_md = args.output_dir / f"eval_{args.mode}{suffix}.md"
     out_json.parent.mkdir(parents=True, exist_ok=True)
     dump(result, out_json)
     out_md.write_text(f"<!-- 生成时间 {stamp} · 模式 {label} -->\n\n{markdown}", encoding="utf-8")
