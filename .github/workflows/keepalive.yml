@@ -1,0 +1,46 @@
+name: 可用性自检
+
+# 托管平台在长期无人访问时会休眠实例，访客首次打开需要等待冷启动。
+# 这里每 20 分钟用真实浏览器访问一次，既做可用性自检，也让实例保持热态。
+# 不需要时删掉本文件即可，不影响应用本身。
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装浏览器
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: 访问应用
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          URL = "https://youju-editorial-check-f9p7napqboqcfjab5rya8k.streamlit.app/"
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(URL, wait_until="load", timeout=120_000)
+              page.wait_for_timeout(15_000)
+              title = page.title()
+              print("title:", title)
+              print("ok" if "有据" in title or "Streamlit" in title else "unexpected page")
+              browser.close()
+          PY

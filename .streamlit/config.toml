@@ -9,6 +9,12 @@ font = "sans serif"
 [server]
 headless = true
 maxUploadSize = 4
+runOnSave = false
+fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false
+
+# 隐藏右上角工具条与开发菜单，减少首屏要渲染的控件
+[client]
+toolbarMode = "minimal"
