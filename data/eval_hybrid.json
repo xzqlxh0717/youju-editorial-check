@@ -1,0 +1,183 @@
+{
+  "rows": [
+    {
+      "id": "gdp_2024_final",
+      "label": "官方统计 · 2024年GDP最终核实",
+      "kind": "official",
+      "annotations": 4,
+      "located_annotations": 4,
+      "detected": 4,
+      "flagged": 4,
+      "false_alarms": 0,
+      "findings": 15,
+      "elapsed": 5.07,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 3,
+        "原文支持": 10,
+        "待人工核实": 1,
+        "证据不足": 1
+      },
+      "clean_findings": 13,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "change6_2024",
+      "label": "航天报道 · 嫦娥六号采样返回",
+      "kind": "official",
+      "annotations": 4,
+      "located_annotations": 4,
+      "detected": 4,
+      "flagged": 4,
+      "false_alarms": 0,
+      "findings": 10,
+      "elapsed": 5.76,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 3,
+        "原文支持": 5,
+        "待人工核实": 1,
+        "证据不足": 1
+      },
+      "clean_findings": 8,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "semantic_attribution",
+      "label": "合成 · 引语归属错位",
+      "kind": "synthetic",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "findings": 5,
+      "elapsed": 3.39,
+      "locate_ok": true,
+      "status_counts": {
+        "待人工核实": 1,
+        "原文支持": 3,
+        "存在冲突": 1
+      },
+      "clean_findings": 10,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "semantic_negation",
+      "label": "合成 · 否定被反转",
+      "kind": "synthetic",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "findings": 2,
+      "elapsed": 2.42,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 2
+      },
+      "clean_findings": 6,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "semantic_scope",
+      "label": "合成 · 范围被放大",
+      "kind": "synthetic",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "findings": 6,
+      "elapsed": 2.87,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1,
+        "待人工核实": 1,
+        "原文支持": 4
+      },
+      "clean_findings": 6,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "semantic_title",
+      "label": "合成 · 职务被拔高",
+      "kind": "synthetic",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "findings": 1,
+      "elapsed": 1.77,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1
+      },
+      "clean_findings": 4,
+      "clean_false_alarms": 0
+    },
+    {
+      "id": "semantic_ranking",
+      "label": "合成 · 名次被抬高",
+      "kind": "synthetic",
+      "annotations": 1,
+      "located_annotations": 1,
+      "detected": 1,
+      "flagged": 1,
+      "false_alarms": 0,
+      "findings": 2,
+      "elapsed": 2.15,
+      "locate_ok": true,
+      "status_counts": {
+        "存在冲突": 1,
+        "原文支持": 1
+      },
+      "clean_findings": 3,
+      "clean_false_alarms": 0
+    }
+  ],
+  "aggregate": {
+    "cases": 7,
+    "annotations": 13,
+    "detected": 13,
+    "flagged": 13,
+    "false_alarms": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "flag_rate": 1.0,
+    "clean_controls": 7,
+    "clean_findings": 50,
+    "clean_false_alarms": 0,
+    "clean_false_alarm_rate": 0.0,
+    "locate_ok": true,
+    "avg_seconds": 3.35,
+    "wall_seconds": 49.79
+  },
+  "meta": {
+    "mode": "hybrid",
+    "label": "智能体 · 混合",
+    "run_at": "2026-12-01T14:48:54+08:00",
+    "model": "deepseek-chat",
+    "cases": 7,
+    "official_cases": 2,
+    "synthetic_cases": 5,
+    "annotated_errors": 13,
+    "clean_controls": 7,
+    "verified_on": "2026-12-01",
+    "usage": {
+      "calls": 29,
+      "prompt_tokens": 23860,
+      "completion_tokens": 7464,
+      "total_tokens": 31324
+    },
+    "usage_per_document": {
+      "calls": 4,
+      "prompt_tokens": 3409,
+      "completion_tokens": 1066,
+      "total_tokens": 4475
+    }
+  }
+}

@@ -1,0 +1,393 @@
+{
+ "note": "示例报告：2026-12-01 使用 deepseek-chat 对该样例的真实运行记录（含真实词元用量与引文校验结果），载入时不发起任何模型调用。",
+ "recorded_at": "2026-12-01T14:55:32+08:00",
+ "model": "deepseek-chat",
+ "report": {
+  "id": "084d9c1d5f",
+  "created_at": "2026-12-01T14:55:32+08:00",
+  "mode": "智能体 · 混合",
+  "source": "国内生产总值最终核实公告发布日期为2025年12月26日。\n\n2024年GDP现价总量为1348066亿元。\n\n2024年GDP按不变价格计算的同比增速为5.0%。\n\n2024年第一产业增加值为91636亿元。\n\n2024年第二产业增加值为490305亿元。\n\n2024年第三产业增加值为766125亿元。\n\n2024年GDP最终核实总量比初步核算减少1018亿元。",
+  "draft": "国内生产总值最终核实公告发布日期为2025年12月27日。\n\n2024年GDP现价总量为134.9084万亿元。\n\n2024年GDP按不变价格计算的同比增速为6.0%。\n\n2024年第一产业增加值为9.1636万亿元。\n\n2024年第二产业增加值为490305亿元。\n\n2024年第三产业增加值为766125亿元。\n\n2024年GDP最终核实总量比初步核算减少1018亿元。\n\n我国GDP统计精度位居全球第一。",
+  "fingerprint": "ead33d9ce3a11cd72abd578f41105a6e7db65fa0b527732ae1e37fcc313c1e79",
+  "findings": [
+   {
+    "id": "F001",
+    "start": 17,
+    "end": 28,
+    "draft_quote": "2025年12月27日",
+    "category": "日期",
+    "status": "存在冲突",
+    "explanation": "同一上下文中，稿件为“2025年12月27日”，原文为“2025年12月26日”。",
+    "suggestion": "请核实是否应改为“2025年12月26日”，并确认指标和统计口径。",
+    "evidence": [
+     {
+      "source_id": "S001",
+      "quote": "国内生产总值最终核实公告发布日期为2025年12月26日"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F002",
+    "start": 31,
+    "end": 36,
+    "draft_quote": "2024年",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S002",
+      "quote": "2024年GDP现价总量为1348066亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F003",
+    "start": 44,
+    "end": 55,
+    "draft_quote": "134.9084万亿元",
+    "category": "数字与单位",
+    "status": "存在冲突",
+    "explanation": "同一上下文中，稿件为“134.9084万亿元”，原文为“1348066亿元”。",
+    "suggestion": "请核实是否应改为“1348066亿元”，并确认指标和统计口径。",
+    "evidence": [
+     {
+      "source_id": "S002",
+      "quote": "2024年GDP现价总量为1348066亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F004",
+    "start": 58,
+    "end": 63,
+    "draft_quote": "2024年",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S003",
+      "quote": "2024年GDP按不变价格计算的同比增速为5.0%"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F005",
+    "start": 79,
+    "end": 83,
+    "draft_quote": "6.0%",
+    "category": "数字与单位",
+    "status": "存在冲突",
+    "explanation": "同一上下文中，稿件为“6.0%”，原文为“5.0%”。",
+    "suggestion": "请核实是否应改为“5.0%”，并确认指标和统计口径。",
+    "evidence": [
+     {
+      "source_id": "S003",
+      "quote": "2024年GDP按不变价格计算的同比增速为5.0%"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F006",
+    "start": 86,
+    "end": 91,
+    "draft_quote": "2024年",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S004",
+      "quote": "2024年第一产业增加值为91636亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F007",
+    "start": 99,
+    "end": 108,
+    "draft_quote": "9.1636万亿元",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "与原文“91636亿元”换算后一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S004",
+      "quote": "2024年第一产业增加值为91636亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F008",
+    "start": 111,
+    "end": 116,
+    "draft_quote": "2024年",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S005",
+      "quote": "2024年第二产业增加值为490305亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F009",
+    "start": 124,
+    "end": 132,
+    "draft_quote": "490305亿元",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S005",
+      "quote": "2024年第二产业增加值为490305亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F010",
+    "start": 135,
+    "end": 140,
+    "draft_quote": "2024年",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S006",
+      "quote": "2024年第三产业增加值为766125亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F011",
+    "start": 148,
+    "end": 156,
+    "draft_quote": "766125亿元",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S006",
+      "quote": "2024年第三产业增加值为766125亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F012",
+    "start": 159,
+    "end": 164,
+    "draft_quote": "2024年",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S007",
+      "quote": "2024年GDP最终核实总量比初步核算减少1018亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F013",
+    "start": 180,
+    "end": 186,
+    "draft_quote": "1018亿元",
+    "category": "数字与单位",
+    "status": "原文支持",
+    "explanation": "数值与原文一致。",
+    "suggestion": "",
+    "evidence": [
+     {
+      "source_id": "S007",
+      "quote": "2024年GDP最终核实总量比初步核算减少1018亿元"
+     }
+    ],
+    "method": "本地规则",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F014",
+    "start": 189,
+    "end": 205,
+    "draft_quote": "我国GDP统计精度位居全球第一。",
+    "category": "比较",
+    "status": "待人工核实",
+    "explanation": "智能体给出的结论未通过原文校验（检索未找到相关候选资料），已降级为待人工核实，不作为发布依据。",
+    "suggestion": "请人工回查资料后再定稿。",
+    "evidence": [],
+    "method": "智能体 · 已降级",
+    "human_review": "待复核"
+   },
+   {
+    "id": "F015",
+    "start": 200,
+    "end": 204,
+    "draft_quote": "全球第一",
+    "category": "限定性表述",
+    "status": "证据不足",
+    "explanation": "提供的资料中未找到支持这一排名或限定性表述的依据。",
+    "suggestion": "补充出处、明确适用范围，或经人工确认后调整措辞。",
+    "evidence": [],
+    "method": "本地规则",
+    "human_review": "待复核"
+   }
+  ],
+  "passages": [
+   {
+    "id": "S001",
+    "text": "国内生产总值最终核实公告发布日期为2025年12月26日。"
+   },
+   {
+    "id": "S002",
+    "text": "2024年GDP现价总量为1348066亿元。"
+   },
+   {
+    "id": "S003",
+    "text": "2024年GDP按不变价格计算的同比增速为5.0%。"
+   },
+   {
+    "id": "S004",
+    "text": "2024年第一产业增加值为91636亿元。"
+   },
+   {
+    "id": "S005",
+    "text": "2024年第二产业增加值为490305亿元。"
+   },
+   {
+    "id": "S006",
+    "text": "2024年第三产业增加值为766125亿元。"
+   },
+   {
+    "id": "S007",
+    "text": "2024年GDP最终核实总量比初步核算减少1018亿元。"
+   }
+  ],
+  "elapsed_seconds": 4.37,
+  "warnings": [
+   "混合模式：数字、日期、单位由确定性引擎判定，人物、否定、范围、引语归属等语义项由智能体判定。",
+   "两者冲突时以确定性引擎为准；智能体结论必须通过原文逐字校验，否则降级。",
+   "本次调用模型 2 次，输入 2,235 词元，输出 904 词元。"
+  ],
+  "model": "deepseek-chat",
+  "sample_metadata": {
+   "case_id": "gdp_2024_final",
+   "name": "官方统计 · 2024年GDP最终核实",
+   "source_type": "official_facts",
+   "source_form": "公开事实整理稿（非官方原文全文）",
+   "draft_type": "人为注错测试稿",
+   "sources": [
+    {
+     "id": "NBS-GDP-2024-FINAL",
+     "publisher": "国家统计局",
+     "title": "国家统计局关于2024年国内生产总值最终核实的公告",
+     "url": "https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962144.html",
+     "published_on": "2025-12-26",
+     "verified_on": "2026-12-01",
+     "version": "2024年GDP最终核实数；非初步核算数，也不是2026年GDP",
+     "used_sections": "公告正文及附件1：GDP总量、增速、修订差额和三次产业增加值"
+    }
+   ],
+   "note": "测试稿由项目构建，不是官方机构发表的新闻稿；引文逐字校验针对输入的事实整理稿，网页出处经人工核对；核对结果不代表机构背书或真实编辑业务准确率。"
+  },
+  "trace": [
+   {
+    "stage": "确定性引擎 · 硬事实",
+    "detail": "完成数字、日期、单位与逐字引语核对，产出 14 条",
+    "elapsed": 0.0,
+    "total": 14,
+    "ok": 14
+   },
+   {
+    "stage": "规划 · 抽取可核验断言",
+    "detail": "从稿件中抽出 8 条可逐条对照的断言",
+    "elapsed": 1.97,
+    "total": 8,
+    "ok": 8
+   },
+   {
+    "stage": "检索 · 定位候选证据",
+    "detail": "为每条断言检索至多 4 段资料，7 条命中候选",
+    "elapsed": 0.0,
+    "total": 8,
+    "ok": 7
+   },
+   {
+    "stage": "判定 · 限定证据下的事实判断",
+    "detail": "7/7 条通过逐字校验",
+    "elapsed": 2.4,
+    "total": 7,
+    "ok": 7
+   },
+   {
+    "stage": "汇总 · 生成可回查报告",
+    "detail": "8 条核对项，1 条经降级处理",
+    "elapsed": 0.0,
+    "total": 8,
+    "ok": 7
+   },
+   {
+    "stage": "合并 · 分工去重",
+    "detail": "保留硬事实 13 条，采纳语义判定 2 条",
+    "elapsed": 4.37,
+    "total": 15,
+    "ok": 15
+   }
+  ],
+  "usage": {
+   "calls": 2,
+   "prompt_tokens": 2235,
+   "completion_tokens": 904,
+   "total_tokens": 3139
+  },
+  "agent_metrics": {
+   "claims": 8,
+   "retrieved": 7,
+   "accepted_first_pass": 7,
+   "repair_attempted": 0,
+   "repair_fixed": 0,
+   "downgraded": 1,
+   "citation_validity": 0.875,
+   "rule_findings": 14,
+   "merged_findings": 15
+  }
+ }
+}

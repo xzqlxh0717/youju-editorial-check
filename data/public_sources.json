@@ -1,0 +1,99 @@
+{
+  "verified_on": "2026-12-01",
+  "description": "项目根据官方公开事实编写的整理稿，非官方原文全文；注错稿和一致稿均是项目构建的受控测试文本，不是已发表新闻。",
+  "use_note": "仅保存必要公开事实和出处，不收录整篇报道、图片或非公开资料；不声称获得官方专项授权、机构合作或背书。",
+  "cases": [
+    {
+      "id": "gdp_2024_final",
+      "name": "官方统计 · 2024年GDP最终核实",
+      "source_form": "公开事实整理稿",
+      "source_sha256": "de116906048a9e7c42357c6a3666768765bfaf5b1a486b052175c88f93475241",
+      "sources": [
+        {
+          "id": "NBS-GDP-2024-FINAL",
+          "publisher": "国家统计局",
+          "title": "国家统计局关于2024年国内生产总值最终核实的公告",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962144.html",
+          "published_on": "2025-12-26",
+          "verified_on": "2026-12-01",
+          "version": "2024年GDP最终核实数；非初步核算数，也不是2026年GDP",
+          "used_sections": "公告正文及附件1：GDP总量、增速、修订差额和三次产业增加值"
+        }
+      ],
+      "note": "以最终核实公告为依据，核对发布日期、统计版本、增速和金额单位。输入资料为项目整理的事实卡片，非官方原文全文。",
+      "preannotated_errors": [
+        {
+          "draft_quote": "2025年12月27日",
+          "correct": "2025年12月26日",
+          "type": "日期错误"
+        },
+        {
+          "draft_quote": "134.9084万亿元",
+          "correct": "134.8066万亿元（1348066亿元）",
+          "type": "混用初步核算与最终核实版本"
+        },
+        {
+          "draft_quote": "6.0%",
+          "correct": "5.0%",
+          "type": "增速错误"
+        },
+        {
+          "draft_quote": "全球第一",
+          "correct": "提供的资料未支持统计精度排名",
+          "type": "无依据的排名表述"
+        }
+      ]
+    },
+    {
+      "id": "change6_2024",
+      "name": "航天报道 · 嫦娥六号采样返回",
+      "source_form": "公开事实整理稿",
+      "source_sha256": "10413dcef2abb07e522954299be5f3351335cb8adc8fb07041390b58569ec06d",
+      "sources": [
+        {
+          "id": "CNSA-CE6-SAMPLE",
+          "publisher": "国家航天局",
+          "title": "嫦娥六号带回1935.3克月球样品 交接至地面应用系统",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10567320/content.html",
+          "published_on": "2024-06-28",
+          "verified_on": "2026-12-01",
+          "version": "嫦娥六号任务样品交接通报",
+          "used_sections": "样品质量、交接日期、发射日期和返回地点等公开事实"
+        },
+        {
+          "id": "CNSA-CE6-RETURN",
+          "publisher": "国家航天局",
+          "title": "嫦娥六号任务圆满成功实现世界首次月球背面采样返回",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html",
+          "published_on": "2024-06-25",
+          "verified_on": "2026-12-01",
+          "version": "嫦娥六号返回着陆当日通报",
+          "used_sections": "返回日期、着陆地点和任务结果"
+        }
+      ],
+      "note": "核对发射、返回与样品交接日期，以及样品质量的克/千克换算。输入资料为项目整理的事实卡片，非官方原文全文。",
+      "preannotated_errors": [
+        {
+          "draft_quote": "2024年5月4日",
+          "correct": "2024年5月3日",
+          "type": "发射日期错误"
+        },
+        {
+          "draft_quote": "2024年6月26日",
+          "correct": "2024年6月25日",
+          "type": "着陆日期错误"
+        },
+        {
+          "draft_quote": "1935.3千克",
+          "correct": "1935.3克（1.9353千克）",
+          "type": "质量单位错误"
+        },
+        {
+          "draft_quote": "全球第一",
+          "correct": "提供的资料未支持样品保存技术排名",
+          "type": "无依据的排名表述"
+        }
+      ]
+    }
+  ]
+}

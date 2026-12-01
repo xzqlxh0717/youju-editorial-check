@@ -1,0 +1,51 @@
+{
+  "id": "change6_2024",
+  "name": "航天报道 · 嫦娥六号采样返回",
+  "source_form": "公开事实整理稿",
+  "source_sha256": "10413dcef2abb07e522954299be5f3351335cb8adc8fb07041390b58569ec06d",
+  "sources": [
+    {
+      "id": "CNSA-CE6-SAMPLE",
+      "publisher": "国家航天局",
+      "title": "嫦娥六号带回1935.3克月球样品 交接至地面应用系统",
+      "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10567320/content.html",
+      "published_on": "2024-06-28",
+      "verified_on": "2026-12-01",
+      "version": "嫦娥六号任务样品交接通报",
+      "used_sections": "样品质量、交接日期、发射日期和返回地点等公开事实"
+    },
+    {
+      "id": "CNSA-CE6-RETURN",
+      "publisher": "国家航天局",
+      "title": "嫦娥六号任务圆满成功实现世界首次月球背面采样返回",
+      "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html",
+      "published_on": "2024-06-25",
+      "verified_on": "2026-12-01",
+      "version": "嫦娥六号返回着陆当日通报",
+      "used_sections": "返回日期、着陆地点和任务结果"
+    }
+  ],
+  "note": "核对发射、返回与样品交接日期，以及样品质量的克/千克换算。输入资料为项目整理的事实卡片，非官方原文全文。",
+  "preannotated_errors": [
+    {
+      "draft_quote": "2024年5月4日",
+      "correct": "2024年5月3日",
+      "type": "发射日期错误"
+    },
+    {
+      "draft_quote": "2024年6月26日",
+      "correct": "2024年6月25日",
+      "type": "着陆日期错误"
+    },
+    {
+      "draft_quote": "1935.3千克",
+      "correct": "1935.3克（1.9353千克）",
+      "type": "质量单位错误"
+    },
+    {
+      "draft_quote": "全球第一",
+      "correct": "提供的资料未支持样品保存技术排名",
+      "type": "无依据的排名表述"
+    }
+  ]
+}

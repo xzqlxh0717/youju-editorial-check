@@ -1,0 +1,40 @@
+[data-testid="stAppViewContainer"] { background: #f5f7fb; }
+.block-container { max-width: 1400px; padding-top: 2rem; padding-bottom: 3rem; }
+[data-testid="stSidebar"] { border-right: 1px solid #dfe6ef; }
+[data-testid="stSidebar"] .block-container { padding-top: 2rem; }
+h1,h2,h3 { letter-spacing: -.025em; }
+h1 { font-weight: 750 !important; font-size: 2.6rem !important; }
+.eyebrow { color: #087f8c; font-weight: 750; letter-spacing: .12em; font-size: .86rem; margin: 0 0 .4rem; }
+.hero-note { color: #607087; font-size: 1.02rem; line-height: 1.8; max-width: 850px; }
+.brand { font-size: 1.9rem; font-weight: 800; letter-spacing: -.04em; }
+.brand span { color: #087f8c; }
+.brand-sub { color: #607087; font-size: .875rem; margin-top: -.3rem; margin-bottom: 1.5rem; }
+.pill { display:inline-block; border:1px solid #badbdd; background:#e9f5f4; color:#076a74; border-radius:30px; padding:5px 13px; font-size:.875rem; font-weight:650; }
+.step-card { padding: 20px; background: #fff; border: 1px solid #dfe6ef; border-radius: 12px; min-height: 136px; margin: 4px 0 22px; }
+.step-card b { display:block; font-size:1rem; margin-bottom:8px; }
+.step-card p { color:#607087; margin:0; font-size:.9rem; line-height:1.7; }
+[data-testid="stMetric"] { background:#fff; border:1px solid #dfe6ef; border-radius:12px; padding:17px 20px; }
+[data-testid="stMetricValue"] { font-size:2rem; }
+[data-testid="stVerticalBlockBorderWrapper"] > div { border-radius:12px; }
+.draft-paper { background:white; border:1px solid #dfe6ef; border-radius:12px; padding:28px; line-height:2.1; min-height:260px; font-size:1.04rem; overflow-wrap:anywhere; }
+mark { border-radius:3px; padding:2px 1px; color:inherit; }
+mark.conflict { background:#ffe1e4; border-bottom:2px solid #d7475b; }
+mark.unsupported { background:#fff0c7; border-bottom:2px solid #be870c; }
+mark.review { background:#e1edff; border-bottom:2px solid #5480c9; }
+mark.supported { background:#dff4eb; border-bottom:2px solid #479878; }
+mark.focused { outline:2px solid #17283e; outline-offset:2px; }
+.evidence { background:#eef7f7; border-left:3px solid #087f8c; padding:14px 18px; border-radius:0 8px 8px 0; line-height:1.9; overflow-wrap:anywhere; }
+.evidence small { display:block; color:#087f8c; font-size:.875rem; font-weight:700; margin-bottom:5px; }
+.quote { font-weight:600; line-height:1.8; font-size:1.05rem; overflow-wrap:anywhere; }
+.result-badge { display:inline-block; font-size:.875rem; font-weight:700; border-radius:5px; padding:4px 9px; background:#e1edff; color:#315e9c; }
+.result-badge.conflict { background:#ffe1e4; color:#a52f40; }
+.result-badge.unsupported { background:#fff0c7; color:#896208; }
+.result-badge.supported { background:#dff4eb; color:#236b50; }
+.legend { color:#607087; font-size:.875rem; margin:10px 0; line-height:1.8; }
+.footer-note { font-size:.875rem; color:#66778c; padding-top:20px; border-top:1px solid #dfe6ef; margin-top:28px; }
+button[kind="primary"] { font-weight:650; }
+textarea { line-height:1.8 !important; font-size:1rem !important; }
+@media(max-width:700px) { .block-container { padding:1rem; } h1 { font-size:2rem !important; } .draft-paper { padding:18px; } }
+
+/* 隐藏 Streamlit 默认菜单、工具条与页脚，让页面像独立产品而非模板 */
+#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] { visibility: hidden; }

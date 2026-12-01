@@ -1,0 +1,14 @@
+# 虚拟环境与缓存
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 密钥：任何情况下都不要提交
+.streamlit/secrets.toml
+.env
+
+# 本地产物
+reports/
+data/_smoke_report.html
