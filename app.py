@@ -154,7 +154,7 @@ with validation:
                      "F1": f"{agg['f1']:.1%}",
                      "误报": agg["false_alarms"],
                      "一致稿误报": f"{agg['clean_false_alarms']} / {agg['clean_controls']}",
-                     "平均耗时": f"{agg['avg_seconds']:.1f} 秒"})
+                     "平均耗时": "<0.1 秒" if agg["avg_seconds"] < 0.05 else f"{agg['avg_seconds']:.1f} 秒"})
     if rows:
         st.dataframe(rows, hide_index=True, width="stretch")
         st.caption(f"数据集 7 组 / 13 处标注 / 7 个一致稿负样本；计分器 {SCORER_VERSION} 按状态、类别、"
