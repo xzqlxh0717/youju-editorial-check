@@ -2,7 +2,7 @@
 
 一个可运行的 Python + Streamlit Demo。上传原始资料和待发布稿件，查看逐项核对结果、原文证据与稿件定位，记录人工复核并导出报告。
 
-**在线 Demo**：（部署到 Streamlit Community Cloud 后，把公开链接填在这里）
+**在线 Demo**：<https://youju-editorial-check-f9p7napqboqcfjab5rya8k.streamlit.app/>
 
 > 没有密钥也能完整体验：打开后点侧栏「载入智能体示例报告」，可直接看到一次真实运行的六步执行轨迹、引文校验通过率与词元用量。
 
